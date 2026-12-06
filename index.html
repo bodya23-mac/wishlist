@@ -414,7 +414,7 @@ $("#toastX").onclick=e=>{e.stopPropagation();$("#toast").hidden=true};
 
 /* кассета */
 const LINES=["Привет, Тайный Санта. Я хочу сыграть с тобой в игру.","Ты вытянул Богдана. Твой бюджет... десять тысяч тенге. Вручать будешь в новогоднюю ночь. При всех.",
-  "Каждое желание в моём списке существует. Где его найти... твоя проблема.","Одно желание и есть твой подарок. Но за каждое следующее ты получишь ключ. Три ключа откроют сейф. Игра начинается."];
+  "Каждое желание в моём списке существует. Где его найти... твоя проблема. Выполни одно, и это будет твой подарок.","Но если хочешь большего... выполни три. Каждый влог станет кассетой. Три кассеты откроют сейф. И помни... я вижу, что ты снимаешь. Игра начинается."];
 let typed=false;
 async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=""});for(let i=0;i<LINES.length;i++){const el=$("#l"+(i+1));
   let acc="";for(const ch of LINES[i]){acc+=ch;el.textContent=acc;el.insertAdjacentHTML("beforeend",'<span class="caret">&nbsp;</span>');if(ch!==" ")blip(90+Math.random()*40,.03,"square",.02);await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:typeDelay))}
