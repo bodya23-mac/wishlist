@@ -420,7 +420,7 @@ async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l
   let acc="";for(const ch of LINES[i]){acc+=ch;el.textContent=acc;el.insertAdjacentHTML("beforeend",'<span class="caret">&nbsp;</span>');if(ch!==" ")blip(90+Math.random()*40,.03,"square",.02);await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:typeDelay))}
   el.textContent=LINES[i];await new Promise(r=>setTimeout(r,typeDelay*10))}}
 let typeDelay=38;
-function playVoice(){setTimeout(()=>done(1),45000);const v=$("#voice"),m=$("#music");typed=false;typeDelay=58;v.currentTime=0;$("#playTape").classList.add("on");$("#playTape").textContent="■ Кассета играет";
+function playVoice(){setTimeout(()=>done(1),45000);const v=$("#voice"),m=$("#music");typed=false;typeDelay=74;v.currentTime=0;$("#playTape").classList.add("on");$("#playTape").textContent="■ Кассета играет";
   m.volume=.15;v.play().catch(()=>{});typeTape();v.onended=()=>{done(1);m.volume=.55;$("#playTape").classList.remove("on");$("#playTape").textContent="▶ Проиграть ещё раз";typeDelay=38}}
 $("#enter").onclick=()=>{setSound(true);openStep(Math.max(1,STEP),true)};
 let CAPOK=false;try{CAPOK=localStorage.getItem("wl_cap")==="1"}catch(e){}if(CAPOK||STEP>0)$("#cap").hidden=true;
