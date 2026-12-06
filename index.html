@@ -194,6 +194,25 @@ body.shake main{animation:shake .5s}
 .recrule b{display:flex;align-items:center;gap:8px;font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:#fff;font-weight:600}
 .rec-dot{width:10px;height:10px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 8px #ff2a2a;animation:blink 1s steps(1) infinite}
 .recrule p{margin:6px 0 0;font-size:13.5px}
+.cap-wrap{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.cap-wrap[hidden]{display:none!important}
+.cap{width:min(400px,100%);background:#f9f9f9;color:#222;border:1px solid #d3d3d3;box-shadow:0 10px 40px rgba(0,0,0,.6);font-family:Roboto,system-ui,sans-serif;border-radius:3px;overflow:hidden}
+.cap-head{background:#4a90e2;color:#fff;padding:14px 16px}
+.cap-head span{display:block;font-weight:700;font-size:18px}.cap-head i{font-style:normal;font-size:13px;opacity:.9}
+.cap-step{padding:16px;display:flex;flex-direction:column;gap:12px}
+.cap-step[hidden]{display:none!important}
+.cap-q{margin:0;font-size:15px}
+.cap-btns{position:relative;height:120px}
+.cap-yes,.cap-no{position:absolute;padding:10px 16px;font-size:14px;border-radius:3px;cursor:pointer;transition:left .15s,top .15s}
+.cap-yes{left:10px;top:20px;background:#4a90e2;color:#fff;border:0}
+.cap-no{left:180px;top:20px;background:#fff;color:#555;border:1px solid #bbb}
+.cap-check{display:flex;gap:12px;align-items:flex-start;font-size:14px;cursor:pointer}
+.cap-check input{width:26px;height:26px;flex:none;accent-color:#2e9e3e}
+.cap-img{font-family:var(--f-disp);font-size:34px;letter-spacing:.1em;text-align:center;padding:10px;color:#2b2b2b;
+  background:repeating-linear-gradient(35deg,#e6e6e6 0 6px,#d4d4d4 6px 12px);transform:skewX(-8deg) rotate(-2deg);text-shadow:2px 2px 0 #b5121b;filter:blur(.3px)}
+#cTxt{padding:10px;font-size:16px;border:1px solid #bbb;border-radius:3px;background:#fff;color:#111;color-scheme:light}
+.cap .btn{color:#fff}
+.cap-err{margin:0;color:#c00;font-size:13px;min-height:1em}
 .vlogrule{border:1px solid var(--blood);background:rgba(14,6,6,.9);padding:12px 16px;display:flex;flex-direction:column;gap:6px;max-width:640px;margin:4px auto 0}
 .vlogrule b{font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--blood);font-weight:600}
 .vlogrule p{margin:0;font-size:13.5px}
@@ -296,6 +315,25 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 <button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 <audio id="voice" src="voice.mp3" preload="auto"></audio>
+<div class="cap-wrap" id="cap" hidden role="dialog" aria-modal="true" aria-label="Проверка">
+  <div class="cap">
+    <div class="cap-head"><span>пилаCAPTCHA</span><i>подтвердите, что вы не трус</i></div>
+    <div class="cap-step" id="c1">
+      <p class="cap-q">Камера на лицо включена? Запись экрана идёт?</p>
+      <div class="cap-btns" id="capArea"><button class="cap-yes" id="cYes">Да, снимаю</button><button class="cap-no" id="cNo">Нет, я трус</button></div>
+    </div>
+    <div class="cap-step" id="c2" hidden>
+      <label class="cap-check"><input type="checkbox" id="cChk"><span>Я понимаю, что без кассеты №0 с моей реакцией сейф не откроется, а Богдан расстроится</span></label>
+    </div>
+    <div class="cap-step" id="c3" hidden>
+      <p class="cap-q">Введите текст с картинки</p>
+      <div class="cap-img" aria-hidden="true">Я&nbsp;СНИМАЮ</div>
+      <input id="cTxt" autocomplete="off" placeholder="текст с картинки" aria-label="Текст с картинки">
+      <button class="btn" id="cGo">Подтвердить</button>
+      <p class="cap-err" id="cErr"></p>
+    </div>
+  </div>
+</div>
 <div class="typing" id="typing" aria-hidden="true" hidden><img src="ava.jpg" alt="" width="40" height="40"><div><b>Богдан</b><span>печатает<i>.</i><i>.</i><i>.</i></span></div></div>
 <div class="toast" id="toast" role="dialog" aria-label="Включить звук"><b>ПЛС ВКЛЮЧИ ЗВУК ДЛЯ АТМОСФЕРЫ</b><button class="btn" id="toastOn">Включить звук</button><button class="tx" id="toastX" aria-label="Закрыть">×</button></div>
 
@@ -379,7 +417,16 @@ async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l
 let typeDelay=38;
 function playVoice(){setTimeout(()=>done(1),45000);const v=$("#voice"),m=$("#music");typed=false;typeDelay=58;v.currentTime=0;$("#playTape").classList.add("on");$("#playTape").textContent="■ Кассета играет";
   m.volume=.15;v.play().catch(()=>{});typeTape();v.onended=()=>{done(1);m.volume=.55;$("#playTape").classList.remove("on");$("#playTape").textContent="▶ Проиграть ещё раз";typeDelay=38}}
-$("#enter").onclick=()=>{setSound(true);openStep(Math.max(1,STEP),true)};
+$("#enter").onclick=()=>{setSound(true);if(STEP>0){openStep(Math.max(1,STEP),true);return}$("#cap").hidden=false};
+(()=>{const no=$("#cNo"),area=$("#capArea");let tries=0;
+  const flee=e=>{e&&e.preventDefault();tries++;const w=area.clientWidth-no.offsetWidth,h=area.clientHeight-no.offsetHeight;
+    no.style.left=Math.max(0,Math.random()*w)+"px";no.style.top=Math.max(0,Math.random()*h)+"px";if(tries===4)no.textContent="Не убежишь";if(tries===8)no.textContent="Ну ладно, снимай"};
+  no.addEventListener("pointerenter",flee);no.addEventListener("pointerdown",flee);no.addEventListener("click",flee);
+  $("#cYes").onclick=()=>{$("#c1").hidden=true;$("#c2").hidden=false;blip(880,.06,"sine",.05)};
+  $("#cChk").onchange=e=>{if(e.target.checked){setTimeout(()=>{$("#c2").hidden=true;$("#c3").hidden=false;$("#cTxt").focus()},500);blip(990,.06,"sine",.05)}};
+  const go=()=>{const v=$("#cTxt").value.trim().toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ");
+    if(v==="я снимаю"){$("#cap").hidden=true;bell();openStep(1,true)}else{$("#cErr").textContent="Неверно. Пила видит, что ты не стараешься.";blip(70,.3,"sawtooth",.08)}};
+  $("#cGo").onclick=go;$("#cTxt").addEventListener("keydown",e=>{if(e.key==="Enter")go()});})();
 $("#next1").onclick=()=>openStep(2,true);$("#next2").onclick=()=>openStep(3,true);$("#next3").onclick=()=>openStep(4,true);
 $("#playTape").onclick=e=>{e.stopPropagation();if(!on)setSound(true);const v=$("#voice");if(!v.paused){v.pause();v.onended()}else playVoice()};
 
