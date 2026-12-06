@@ -171,6 +171,11 @@ body.shake main{animation:shake .5s}
 @media (max-width:700px){.vgrid{grid-template-columns:1fr}.safe{max-width:320px;margin:0 auto}}
 .safe{position:relative}
 .safe img{width:100%;height:auto;display:block;border:1px solid #2b322a;box-shadow:0 20px 40px rgba(0,0,0,.7)}
+.gift-rules{display:flex;flex-direction:column;gap:10px}
+.gr{background:rgba(6,8,6,.85);border:1px solid #2b322a;padding:12px 14px}
+.gr b{display:block;font-family:var(--f-lab);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:#e9e2c8}
+.gr span{font-size:14px}
+.gr.hot{border-color:#c9a24a;box-shadow:0 0 24px rgba(201,162,74,.25)}.gr.hot b{color:#c9a24a}
 .keys{display:flex;flex-direction:column;gap:12px}
 .key{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:rgba(6,8,6,.82);border:1px solid #2b322a;padding:12px 14px}
 .key svg{width:44px;height:44px}
@@ -215,6 +220,23 @@ body.shake main{animation:shake .5s}
 #cTxt{padding:10px;font-size:16px;border:1px solid #bbb;border-radius:3px;background:#fff;color:#111;color-scheme:light}
 .cap .btn{color:#fff}
 .cap-err{margin:0;color:#c00;font-size:13px;min-height:1em}
+.note-rules{grid-column:1/-1;position:relative;justify-self:center;max-width:560px;width:100%;transform:rotate(-1deg);
+  background-image:repeating-linear-gradient(transparent 0 25px,rgba(70,110,160,.16) 25px 26px),linear-gradient(#f2ecd8,#e6ddc2);
+  color:#1b1a16;padding:26px 22px 18px;box-shadow:0 2px 0 rgba(0,0,0,.15),0 18px 34px rgba(0,0,0,.65)}
+.note-rules .pin{position:absolute;left:50%;top:7px;width:18px;height:18px;margin-left:-9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8a8a 0 18%,#d0161f 40%,#6e0409 100%);box-shadow:2px 4px 4px rgba(0,0,0,.5)}
+.note-rules b{display:block;font-family:var(--f-disp);font-weight:400;font-size:26px;color:#8a1a14;text-align:center}
+.note-rules ol{margin:10px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5}
+.note-rules li::marker{font-family:var(--f-lab);font-weight:600;color:#8a1a14}
+.note-rules .sig{display:block;margin-top:12px;text-align:right;font-family:var(--f-lab);letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#7a2a14}
+.tldr{grid-column:1/-1;border:1px solid #c9a24a;background:rgba(14,10,4,.9);padding:12px 16px}
+.tldr b{font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:#c9a24a;font-weight:600}
+.tldr ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.steps{position:fixed;left:50%;transform:translateX(-50%);top:calc(36px + env(safe-area-inset-top,0px));z-index:44;display:flex;gap:4px;
+  background:rgba(6,8,6,.85);border:1px solid #2b322a;padding:4px;border-radius:999px;backdrop-filter:blur(4px)}
+.steps[hidden]{display:none!important}
+.steps a{font-family:var(--f-lab);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.steps a.on{background:var(--blood);color:#fff}.steps a.lock{opacity:.35;pointer-events:none}
 .vlogrule{border:1px solid var(--blood);background:rgba(14,6,6,.9);padding:12px 16px;display:flex;flex-direction:column;gap:6px;max-width:640px;margin:4px auto 0}
 .vlogrule b{font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--blood);font-weight:600}
 .vlogrule p{margin:0;font-size:13.5px}
@@ -252,6 +274,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 <div class="grain" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="garland" aria-hidden="true" id="garland"></div>
+<nav class="steps" id="stepsNav" aria-label="Разделы" hidden><a data-go="1">1 Кассета</a><a data-go="2">2 Вишлист</a><a data-go="3">3 Ответка</a><a data-go="4">Бонус</a></nav>
 <main>
   <section class="hero" id="hero">
     <div class="puppet scene"><video id="hv" src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Кукла в колпаке Санты под мигающей гирляндой"></video></div>
@@ -265,29 +288,21 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
   <section class="tape step" data-step="1" id="tape" aria-live="polite" hidden>
     <img class="rec" src="recorder.jpg" alt="Кассетный магнитофон с кассетой PLAY ME" width="900" height="672">
     <div class="txt"><button class="play big" id="playTape">▶ Проиграть кассету</button><p id="l1"></p><p id="l2"></p><p id="l3"></p><p id="l4"></p></div>
-    <div class="rules">
-      <div class="rule"><b>Бюджет</b><span>до 10 000 ₸</span></div>
-      <div class="rule"><b>Вручение</b><span>в новогоднюю ночь, при всех</span></div>
-      <div class="rule"><b>Подсказки</b><span>не будет</span></div>
-      <div class="rule"><b>Возврат</b><span>невозможен</span></div>
+    <div class="note-rules"><i class="pin"></i>
+      <b>Правила игры</b>
+      <ol>
+        <li>Выбери одно желание из вишлиста. Это твой подарок, бюджет до 10 000 ₸.</li>
+        <li>Сними влог, как ты его выполнял. И видео своей реакции на этот сайт.</li>
+        <li>Вручаешь в новогоднюю ночь, на тусовке, при всех.</li>
+        <li>Выполнишь три желания и больше, Богдан подарит тебе ответный подарок.</li>
+      </ol>
+      <span class="sig">Подсказок не будет. Возврата тоже.</span>
     </div>
-    <div class="next"><button class="btn" id="next1" hidden>Я понял. Дальше</button><span class="wait" id="wait1">Проиграй кассету и дослушай до конца</span></div>
+    <div class="next"><button class="btn" id="next1" hidden>Я понял. Покажи вишлист</button><span class="wait" id="wait1">Проиграй кассету и дослушай до конца</span></div>
   </section>
 
-  <section class="game loc loc-boiler step" data-step="2" id="game" hidden>
-    <h2>Игра: перережь провод</h2>
-    <p class="gsub">Под ёлкой стоит подарок с часовым механизмом. Слушай кассету и режь правильный провод. Три подарка, время с каждым меньше.</p>
-    <div class="bomb" id="bomb">
-      <div class="lcd"><span id="gt">00:30</span><i>ПОДАРОК №<b id="gr">1</b>/3</i></div>
-      <div class="clue" id="clue">Нажми кнопку внизу, и кассета скажет, какой провод резать.</div>
-      <div class="wires" id="wires" role="group" aria-label="Провода"></div>
-    </div>
-    <div class="gmsg" id="gmsg" aria-live="polite"></div>
-    <button class="btn" id="gstart">Начать игру</button>
-    <div class="next"><button class="btn" id="next2" hidden>Дальше: доска улик</button><span class="wait" id="wait2">Сначала попробуй обезвредить подарок</span></div>
-  </section>
 
-  <section class="wl loc loc-board step" data-step="3" id="wl" hidden>
+  <section class="wl loc loc-board step" data-step="2" id="wl" hidden>
     <div class="wlhead">
       <h2>Доска улик. То есть вишлист</h2>
       <p class="fine">Всё укладывается в 10 000 ₸. Где это брать, решай сам. Ты же хотел сыграть.</p>
@@ -296,19 +311,35 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
         <p>Если на выполнение ушёл целый день, документируется весь день: подготовка, дорога, неудачи, с лицом и разговорами. Без видео подарок не засчитывается.</p></div>
     </div>
     <div class="list" id="list"><svg class="threads" id="threads" aria-hidden="true"></svg></div>
-    <p class="fine" style="margin-top:28px">Подарок принимается только завёрнутым. Три любых желания = три кассеты = приз.</p>
-    <div class="next"><button class="btn" id="next3">Дальше: кассеты и приз</button></div>
+    <p class="fine" style="margin-top:28px">Подарок принимается только завёрнутым. Три желания и больше, и тебя ждёт ответный подарок.</p>
+    <div class="next"><button class="btn" id="next2">Дальше: ответный подарок</button></div>
   </section>
 
-  <section class="vault loc loc-vault step" data-step="4" id="vault" hidden>
-    <h2>Три кассеты и приз</h2>
-    <p class="gsub">Для подарка хватит одного желания из списка. Сейф по желанию: если хочешь приз, выполни три желания. Кассета №0 это твоя реакция на вишлист, а каждый влог о выполненном желании тоже кассета. Принеси кассету №0 и ещё три на тусовку: смотрим их на большом экране, при всех. После третьей открываем сейф.</p>
+  <section class="vault loc loc-vault step" data-step="3" id="vault" hidden>
+    <h2>Ответный подарок</h2>
     <div class="vgrid">
-      <div class="safe"><img src="safe.jpg" alt="Старый сейф, перевязанный красной лентой" width="800" height="800"><div class="locks" id="locks"></div></div>
-      <div class="keys" id="keys"></div>
+      <div class="safe"><img src="safe.jpg" alt="Сейф с ответным подарком, перевязанный красной лентой" width="800" height="800"></div>
+      <div class="gift-rules">
+        <div class="gr"><b>1 желание</b><span>Это твой подарок Богдану. Обязательно.</span></div>
+        <div class="gr hot"><b>3 желания и больше</b><span>Богдан дарит тебе ответный подарок. Он лежит в сейфе, о котором говорила кукла.</span></div>
+        <div class="gr"><b>Как засчитать</b><span>На каждое желание снимаешь влог. Плюс видео твоей реакции на этот сайт. Всё смотрим на новогодней тусовке, при всех, и сразу вручаем.</span></div>
+      </div>
     </div>
-        <div class="hint"><b>Подсказка</b><p>То, что лежит в сейфе, нельзя завернуть в бумагу и нельзя передарить. Зато это точно лучше любого подарка из вишлиста.</p></div>
-    <p class="fine">Не хочешь лезть в сейф, не лезь: одно желание и есть подарок. Но без трёх кассет сейф не откроется, он подождёт до следующего Нового года.</p>
+    <div class="hint"><b>Подсказка</b><p>То, что лежит в сейфе, нельзя завернуть в бумагу и нельзя передарить. Зато это точно лучше любого подарка из вишлиста.</p></div>
+    <div class="next"><button class="btn" id="next3">Бонус: игра с бомбой</button><span class="wait">Необязательно. Вишлист и правила ты уже видел.</span></div>
+  </section>
+
+  <section class="game loc loc-boiler step" data-step="4" id="game" hidden>
+    <h2>Бонус: перережь провод</h2>
+    <p class="gsub">Это необязательно, просто для нервов. Под ёлкой стоит подарок с часовым механизмом. Слушай кассету и режь правильный провод. Три подарка, время с каждым меньше.</p>
+    <div class="bomb" id="bomb">
+      <div class="lcd"><span id="gt">00:30</span><i>ПОДАРОК №<b id="gr">1</b>/3</i></div>
+      <div class="clue" id="clue">Нажми кнопку внизу, и кассета скажет, какой провод резать.</div>
+      <div class="wires" id="wires" role="group" aria-label="Провода"></div>
+    </div>
+    <div class="gmsg" id="gmsg" aria-live="polite"></div>
+    <button class="btn" id="gstart">Начать игру</button>
+    
   </section>
 </main>
 <button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
@@ -361,11 +392,12 @@ const $=s=>document.querySelector(s);
   h.innerHTML=line("ДОБРО ПОЖАЛОВАТЬ В")+`<span class="big">${line("ВИШЛИСТ БОГДАНА")}</span>`;})();
 
 /* пошаговое чтение: следующий блок открывается, только когда закончен предыдущий */
-let STEP=0;try{STEP=+localStorage.getItem("wl_step")||0}catch(e){}
+let STEP=0;try{STEP=+localStorage.getItem("wl_step2")||0}catch(e){}
 function openStep(n,scroll){for(let k=1;k<=n;k++){const sec=document.querySelector(`.step[data-step="${k}"]`);if(sec&&sec.hidden){sec.hidden=false;sec.classList.add("reveal")}}
-  if(n>STEP){STEP=n;try{localStorage.setItem("wl_step",n)}catch(e){}}
-  if(n>=3)setTimeout(drawThreads,60);
+  if(n>STEP){STEP=n;try{localStorage.setItem("wl_step2",n)}catch(e){}}
+  navUpd();
   if(scroll){const t=document.querySelector(`.step[data-step="${n}"]`);t&&setTimeout(()=>t.scrollIntoView({behavior:"smooth"}),80)}}
+function navUpd(){const nav=$("#stepsNav");if(STEP<1)return;nav.hidden=false;nav.querySelectorAll("a").forEach(a=>{a.classList.toggle("lock",+a.dataset.go>STEP)})}
 function done(k){const b=document.getElementById("next"+k),w=document.getElementById("wait"+k);if(b)b.hidden=false;if(w)w.hidden=true}
 
 /* «Богдан печатает…» — появляется и исчезает без сообщения */
@@ -474,12 +506,12 @@ function showT(){$("#gt").textContent="00:"+String(Math.max(0,gTime)).padStart(2
 function tickG(){gTime--;showT();blip(gTime<=5?1200:880,.04,"square",.05);if(gTime<=0)boom("Время вышло. Подарок рванул у тебя в руках.")}
 function cut(i,el){if(gBusy)return;gBusy=true;el.classList.add("cut");blip(2200,.05,"square",.08);
   if(i===gAns){clearInterval(gTick);bell();$("#gmsg").className="gmsg good";
-    if(gRound>=2){$("#gmsg").textContent="Ты обезвредил все три подарка. Поздравляю, Санта. Теперь найди то, что в вишлисте.";$("#gstart").hidden=false;$("#gstart").textContent="Ещё раз";$("#bomb").classList.add("done");done(2);return}
+    if(gRound>=2){$("#gmsg").textContent="Ты обезвредил все три подарка. Поздравляю, Санта. Теперь иди выполнять желания.";$("#gstart").hidden=false;$("#gstart").textContent="Ещё раз";$("#bomb").classList.add("done");return}
     $("#gmsg").textContent="Щёлк. Таймер встал. Следующий подарок быстрее.";gRound++;setTimeout(newBomb,1400)}
   else boom("Не тот провод. БАХ. Санта, ты подорвался.")}
 function boom(m){clearInterval(gTick);gBusy=true;const b=$("#bomb");b.classList.add("boom");setTimeout(()=>b.classList.remove("boom"),900);
   blip(55,.9,"sawtooth",.22);blip(38,1.1,"square",.15);document.body.classList.add("shake");setTimeout(()=>document.body.classList.remove("shake"),600);
-  $("#gmsg").className="gmsg bad";$("#gmsg").textContent=m;$("#gstart").hidden=false;$("#gstart").textContent="Попробовать снова";done(2)}
+  $("#gmsg").className="gmsg bad";$("#gmsg").textContent=m;$("#gstart").hidden=false;$("#gstart").textContent="Попробовать снова"}
 $("#gstart").onclick=()=>{if(!on)setSound(true);$("#gstart").hidden=true;$("#gmsg").textContent="";$("#bomb").classList.remove("done");gRound=0;newBomb()};
 gOrder=Object.keys(WC);drawWires();
 
@@ -510,8 +542,8 @@ const TAPES=[["Кассета №0","Твоя реакция на этот ви�
 const tapeSvg=n=>`<svg viewBox="0 0 64 42"><rect x="1" y="1" width="62" height="40" rx="4" fill="#1b1d1a" stroke="#c9a24a" stroke-width="1.5"/>
   <rect x="7" y="6" width="50" height="14" rx="2" fill="#e9e2c8"/><text x="32" y="16.5" font-size="8" text-anchor="middle" fill="#8a1a14" font-family="Oswald">PLAY ME ${n}</text>
   <circle cx="20" cy="29" r="6" fill="#0b0b0b" stroke="#666"/><circle cx="44" cy="29" r="6" fill="#0b0b0b" stroke="#666"/><rect x="24" y="26" width="16" height="6" fill="#3a2a1a"/></svg>`;
-$("#keys").innerHTML=TAPES.map((k,i)=>`<div class="key tape-slot">${tapeSvg(i+1)}<div><b>${k[0]}</b><span>${k[1]}</span></div></div>`).join("");
-if(STEP>0){openStep(STEP,false);done(1);if(STEP>=3)done(2)}
+if($("#keys"))$("#keys").innerHTML=TAPES.map((k,i)=>`<div class="key tape-slot">${tapeSvg(i+1)}<div><b>${k[0]}</b><span>${k[1]}</span></div></div>`).join("");
+if(STEP>0){openStep(STEP,false);done(1)}
 </script>
 
 </html>
