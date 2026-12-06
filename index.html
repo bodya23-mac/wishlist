@@ -74,6 +74,20 @@ h1 .big{display:block;color:var(--fg);text-shadow:0 0 22px rgba(159,179,106,.35)
 @keyframes lamp{0%,100%{opacity:1}30%{opacity:.25}31%{opacity:1}70%{opacity:.5}}
 #snow{position:fixed;inset:0;z-index:30;pointer-events:none}
 
+/* --- локации: полосы во всю ширину со своим фоном --- */
+.loc{position:relative;margin-inline:calc(50% - 50vw);padding:72px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px));isolation:isolate}
+.loc::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--locbg) center/cover no-repeat}
+.loc::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--bg) 0%,rgba(11,13,11,.55) 14%,rgba(11,13,11,.62) 86%,var(--bg) 100%)}
+.loc-boiler{--locbg:url("loc-boiler.jpg")}
+.loc-board{--locbg:url("loc-board.jpg")}
+.loc-board::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(11,13,11,.35) 10%,rgba(11,13,11,.45) 90%,var(--bg) 100%)}
+.loc-vault{--locbg:radial-gradient(ellipse at 50% 30%,#1c2a1c 0%,#070907 70%)}
+.wl.loc>*{max-width:1000px;margin-inline:auto}
+.play{font-family:var(--f-lab);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#fff;background:var(--blood);
+  border:0;padding:8px 14px;cursor:pointer;margin-bottom:12px}
+.play.on{background:#3b0b0b;animation:pulse 1.4s ease-in-out infinite}
+
 /* --- кассета --- */
 .tape{border:1px solid #2b322a;background:rgba(6,8,6,.82);padding:22px 22px 18px;position:relative;
   display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center;backdrop-filter:blur(2px)}
@@ -128,14 +142,15 @@ body.shake main{animation:shake .5s}
 
 /* --- улики --- */
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.ev{background:var(--tag);color:var(--ink);padding:16px 16px 14px;position:relative;transform:rotate(var(--r));
-  box-shadow:0 12px 28px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;min-width:0}
-.ev::before{content:"";position:absolute;inset:-9px -9px -9px -9px;pointer-events:none;border-radius:3px;
-  background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 22%,transparent 40%,rgba(255,255,255,.07) 70%,transparent 85%);
-  border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-.ev::after{content:"EVIDENCE · НЕ ВСКРЫВАТЬ";position:absolute;left:-9px;right:-9px;top:-9px;height:16px;background:var(--blood);color:#fff;
-  font-family:var(--f-lab);font-size:9px;letter-spacing:.32em;display:flex;align-items:center;justify-content:center;border-radius:3px 3px 0 0}
-.ev{margin-top:12px}
+.list{position:relative}
+.threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.ev{background:linear-gradient(#f2ecd8,#e8e0c6);color:var(--ink);padding:22px 16px 14px;position:relative;transform:rotate(var(--r));
+  box-shadow:0 2px 0 rgba(0,0,0,.15),0 16px 28px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:8px;min-width:0;
+  background-image:repeating-linear-gradient(transparent 0 23px,rgba(70,110,160,.14) 23px 24px),linear-gradient(#f2ecd8,#e8e0c6)}
+.ev .pin{position:absolute;left:50%;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 35% 30%,#ff8a8a 0 18%,#d0161f 40%,#6e0409 100%);box-shadow:2px 4px 4px rgba(0,0,0,.5)}
+.ev .tags{display:flex;gap:6px;flex-wrap:wrap}
+.ev .tag{font-family:var(--f-lab);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;color:#fff;background:var(--c)}
 .ev .n{font-family:var(--f-lab);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7a2a14;display:flex;justify-content:space-between}
 .ev h3{margin:0;font-family:var(--f-lab);font-weight:600;font-size:20px;line-height:1.15;text-wrap:balance}
 .ev p{margin:0;font-size:13px;line-height:1.45}
@@ -148,6 +163,21 @@ body.shake main{animation:shake .5s}
 .stamp{position:absolute;right:12px;top:10px;transform:rotate(14deg);border:2px solid var(--blood);color:var(--blood);
   font-family:var(--f-lab);font-weight:600;font-size:11px;letter-spacing:.18em;padding:2px 6px;opacity:.75}
 .wl[hidden]{display:none!important}
+.vault{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.vgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:center;max-width:900px;width:100%;text-align:left}
+@media (max-width:700px){.vgrid{grid-template-columns:1fr}.safe{max-width:320px;margin:0 auto}}
+.safe{position:relative}
+.safe img{width:100%;height:auto;display:block;border:1px solid #2b322a;box-shadow:0 20px 40px rgba(0,0,0,.7)}
+.keys{display:flex;flex-direction:column;gap:12px}
+.key{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:rgba(6,8,6,.82);border:1px solid #2b322a;padding:12px 14px}
+.key svg{width:44px;height:44px}
+.key b{display:block;font-family:var(--f-lab);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#e9e2c8}
+.key span{font-size:13.5px}
+.key em{display:block;font-style:normal;font-family:var(--f-lab);letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--blood);margin-top:4px}
+.combos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:900px;width:100%;text-align:left}
+.combo{background:rgba(6,8,6,.85);border:1px solid #2b322a;border-top:4px solid var(--c);padding:12px 14px}
+.combo b{font-family:var(--f-lab);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--c)}
+.combo p{margin:6px 0 0;font-size:13px}
 .vlogrule{border:1px solid var(--blood);background:rgba(14,6,6,.9);padding:12px 16px;display:flex;flex-direction:column;gap:6px;max-width:640px;margin:4px auto 0}
 .vlogrule b{font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--blood);font-weight:600}
 .vlogrule p{margin:0;font-size:13.5px}
@@ -187,7 +217,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 
   <section class="tape" id="tape" aria-live="polite">
     <img class="rec" src="recorder.jpg" alt="Кассетный магнитофон с кассетой PLAY ME" width="900" height="672">
-    <div class="txt"><p id="l1"></p><p id="l2"></p><p id="l3"></p><p id="l4"></p></div>
+    <div class="txt"><button class="play" id="playTape">▶ Воспроизвести кассету</button><p id="l1"></p><p id="l2"></p><p id="l3"></p><p id="l4"></p></div>
     <div class="rules">
       <div class="rule"><b>Бюджет</b><span>до 10 000 ₸</span></div>
       <div class="rule"><b>Вручение</b><span>в новогоднюю ночь, при всех</span></div>
@@ -196,7 +226,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
     </div>
   </section>
 
-  <section class="game" id="game">
+  <section class="game loc loc-boiler" id="game">
     <h2>Игра: перережь провод</h2>
     <p class="gsub">Под ёлкой стоит подарок с часовым механизмом. Слушай кассету и режь правильный провод. Три подарка, время с каждым меньше.</p>
     <div class="bomb" id="bomb">
@@ -208,20 +238,32 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
     <button class="btn" id="gstart">Начать игру</button>
   </section>
 
-  <section class="wl" id="wl">
+  <section class="wl loc loc-board" id="wl">
     <div class="wlhead">
-      <h2>Улики. То есть вишлист</h2>
+      <h2>Доска улик. То есть вишлист</h2>
       <p class="fine">Всё укладывается в 10 000 ₸. Где это брать, решай сам. Ты же хотел сыграть.</p>
       <div class="vlogrule"><b>Обязательное условие</b>
         <p>Каждое желание, которое делается своими руками, сдаётся вместе с видеоблогом о том, как оно выполнялось, минимум на 5 минут.</p>
         <p>Если на выполнение ушёл целый день, документируется весь день: подготовка, дорога, неудачи, с лицом и разговорами. Без видео подарок не засчитывается.</p></div>
     </div>
-    <div class="list" id="list"></div>
-    <p class="fine" style="margin-top:28px">Подарок принимается только завёрнутым. Если не нашёл ничего из списка, игра продолжается.</p>
+    <div class="list" id="list"><svg class="threads" id="threads" aria-hidden="true"></svg></div>
+    <p class="fine" style="margin-top:28px">Подарок принимается только завёрнутым. Красные нитки на доске связывают желания в комбо.</p>
+  </section>
+
+  <section class="vault loc loc-vault" id="vault">
+    <h2>Сейф с наградой</h2>
+    <p class="gsub">Санта, тебе тоже кое-что положено. Если выживешь. В сейфе три замка, и каждый открывается своим ключом.</p>
+    <div class="vgrid">
+      <div class="safe"><img src="safe.jpg" alt="Старый сейф, перевязанный красной лентой" width="800" height="800"><div class="locks" id="locks"></div></div>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div class="combos" id="combos"></div>
+    <p class="fine">Что лежит в сейфе, знает только Богдан. Вскрываем на новогодней тусовке, при всех.</p>
   </section>
 </main>
 <button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
+<audio id="voice" src="voice.mp3" preload="auto"></audio>
 <div class="toast" id="toast" role="dialog" aria-label="Включить звук"><b>ПЛС ВКЛЮЧИ ЗВУК ДЛЯ АТМОСФЕРЫ</b><button class="btn" id="toastOn">Включить звук</button><button class="tx" id="toastX" aria-label="Закрыть">×</button></div>
 
 <script>
@@ -284,13 +326,17 @@ $("#toastX").onclick=e=>{e.stopPropagation();$("#toast").hidden=true};
   addEventListener("pointerdown",first,true);addEventListener("keydown",first,true);})();
 
 /* кассета */
-const LINES=["Привет, Тайный Санта.","Я хочу сыграть с тобой в игру.","Ты вытянул Богдана. Твой бюджет 10 000 тенге. Вручать будешь в новогоднюю ночь, при всех. Звучит просто. Это не так.",
-  "Каждый подарок в моём списке существует. Где его найти, твоя проблема. Сначала обезвредь подарок."];
+const LINES=["Привет, Тайный Санта. Я хочу сыграть с тобой в игру.","Ты вытянул Богдана. Твой бюджет... десять тысяч тенге. Вручать будешь в новогоднюю ночь. При всех.",
+  "Каждое желание в моём списке существует. Где его найти... твоя проблема.","Выполни три желания, и получишь награду. Собери комбо... и награда станет особенной. Игра начинается."];
 let typed=false;
 async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=""});for(let i=0;i<LINES.length;i++){const el=$("#l"+(i+1));
-  let acc="";for(const ch of LINES[i]){acc+=ch;el.textContent=acc;el.insertAdjacentHTML("beforeend",'<span class="caret">&nbsp;</span>');if(ch!==" ")blip(90+Math.random()*40,.03,"square",.02);await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:38))}
-  el.textContent=LINES[i];await new Promise(r=>setTimeout(r,350))}}
-$("#enter").onclick=()=>{setSound(true);bell();$("#tape").scrollIntoView({behavior:"smooth"});typeTape()};
+  let acc="";for(const ch of LINES[i]){acc+=ch;el.textContent=acc;el.insertAdjacentHTML("beforeend",'<span class="caret">&nbsp;</span>');if(ch!==" ")blip(90+Math.random()*40,.03,"square",.02);await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:typeDelay))}
+  el.textContent=LINES[i];await new Promise(r=>setTimeout(r,typeDelay*10))}}
+let typeDelay=38;
+function playVoice(){const v=$("#voice"),m=$("#music");typed=false;typeDelay=58;v.currentTime=0;$("#playTape").classList.add("on");$("#playTape").textContent="■ Кассета играет";
+  m.volume=.15;v.play().catch(()=>{});typeTape();v.onended=()=>{m.volume=.55;$("#playTape").classList.remove("on");$("#playTape").textContent="▶ Воспроизвести кассету";typeDelay=38}}
+$("#enter").onclick=()=>{setSound(true);$("#tape").scrollIntoView({behavior:"smooth"});setTimeout(playVoice,700)};
+$("#playTape").onclick=e=>{e.stopPropagation();if(!on)setSound(true);const v=$("#voice");if(!v.paused){v.pause();v.onended()}else playVoice()};
 new IntersectionObserver(e=>{if(e[0].isIntersecting)typeTape()},{threshold:.4}).observe($("#tape"));
 LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=t}); // текст виден и до анимации
 
@@ -338,14 +384,34 @@ function boom(m){clearInterval(gTick);gBusy=true;const b=$("#bomb");b.classList.
 $("#gstart").onclick=()=>{if(!on)setSound(true);$("#gstart").hidden=true;$("#gmsg").textContent="";$("#bomb").classList.remove("done");gRound=0;newBomb()};
 gOrder=Object.keys(WC);drawWires();
 
-/* улики */
-$("#list").innerHTML=WISH.map((w,i)=>`<article class="ev" style="--r:${(i%2?1:-1)*(0.6+((i*7)%5)*.25)}deg">
+/* улики на доске */
+const COMBOS=[
+  {n:"Дорога",c:"#c81d25",ids:[0,1,4],t:"Жезказган, три моря и дерево. Всё, что требует уехать из города."},
+  {n:"Улица",c:"#e0a92e",ids:[2,6,7],t:"Незнакомцы, уличный музыкант и Меломан. Всё, где придётся говорить с людьми."},
+  {n:"Печать",c:"#e8e2cf",ids:[3,5],t:"Кружка и газета. Всё, что останется на бумаге и керамике."},
+];
+const comboOf=i=>COMBOS.filter(c=>c.ids.includes(i));
+$("#list").insertAdjacentHTML("beforeend",WISH.map((w,i)=>`<article class="ev" data-i="${i}" style="--r:${(i%2?1:-1)*(0.6+((i*7)%5)*.25)}deg"><i class="pin"></i>
   <div class="n"><span>Улика №${String(i+1).padStart(2,"0")}</span></div>
   <h3>${w[0]}</h3>${w[3]?`<div class="price">${w[3]}</div>`:""}<p>${w[1]}</p>
   <div class="where"><b>Где взять</b><p>${w[2]}</p></div>
+  <div class="tags">${comboOf(i).map(c=>`<span class="tag" style="--c:${c.c};${c.c==="#e8e2cf"?"color:#1b1a16":""}">Комбо: ${c.n}</span>`).join("")}</div>
   <div class="vlog">${w[5]==="day"?"Влог: весь день, с лицом":"Влог: от 5 минут"}</div>
   <div class="pain"><span>Уровень боли</span><i style="--p:${w[4]}%"></i><span>${w[4]}%</span></div>
-  ${w[4]>=90?'<div class="stamp">УДАЧИ</div>':''}</article>`).join("");
+  ${w[4]>=90?'<div class="stamp">УДАЧИ</div>':''}</article>`).join(""));
+function drawThreads(){const L=$("#list"),sv=$("#threads"),r0=L.getBoundingClientRect();let out="";
+  for(const c of COMBOS){const pts=c.ids.map(i=>{const p=L.querySelector(`.ev[data-i="${i}"] .pin`).getBoundingClientRect();return [p.left-r0.left+p.width/2,p.top-r0.top+p.height/2]});
+    for(let k=0;k<pts.length-1;k++){const [x1,y1]=pts[k],[x2,y2]=pts[k+1],sag=Math.min(80,Math.hypot(x2-x1,y2-y1)*.18);
+      out+=`<path d="M${x1} ${y1} Q ${(x1+x2)/2} ${(y1+y2)/2+sag} ${x2} ${y2}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="3" transform="translate(2,4)"/>
+      <path d="M${x1} ${y1} Q ${(x1+x2)/2} ${(y1+y2)/2+sag} ${x2} ${y2}" fill="none" stroke="${c.c}" stroke-width="2.2"/>`}}
+  sv.setAttribute("viewBox",`0 0 ${r0.width} ${r0.height}`);sv.innerHTML=out}
+addEventListener("resize",drawThreads);document.fonts&&document.fonts.ready.then(drawThreads);addEventListener("load",drawThreads);setTimeout(drawThreads,300);
+
+/* сейф: ключи и комбо */
+const KEYS=[["Ключ №1","Выполни любые три желания.","Открывает первый замок"],["Ключ №2","Собери любое комбо целиком.","Открывает второй замок"],["Ключ №3","Выполни все желания со стены.","Открывает сейф до конца. Главный приз"]];
+const keyhole=`<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1a1d19" stroke="#c9a24a" stroke-width="2"/><circle cx="22" cy="18" r="5" fill="#000"/><path d="M19 21 L25 21 L27 33 L17 33Z" fill="#000"/></svg>`;
+$("#keys").innerHTML=KEYS.map(k=>`<div class="key">${keyhole}<div><b>${k[0]}</b><span>${k[1]}</span><em>${k[2]}</em></div></div>`).join("");
+$("#combos").innerHTML=COMBOS.map(c=>`<div class="combo" style="--c:${c.c}"><b>Комбо ${c.n}</b><p>${c.t}</p></div>`).join("");
 </script>
 
 </html>
