@@ -187,6 +187,9 @@ body.shake main{animation:shake .5s}
 @keyframes reveal{from{opacity:0;transform:translateY(24px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .next{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:28px;grid-column:1/-1;text-align:center}
 .wait{font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--dim)}
+.hint{max-width:640px;border:1px solid #c9a24a;background:rgba(14,10,4,.9);padding:12px 16px;text-align:left}
+.hint b{font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:#c9a24a;font-weight:600}
+.hint p{margin:6px 0 0;font-size:14px}
 .vlogrule{border:1px solid var(--blood);background:rgba(14,6,6,.9);padding:12px 16px;display:flex;flex-direction:column;gap:6px;max-width:640px;margin:4px auto 0}
 .vlogrule b{font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--blood);font-weight:600}
 .vlogrule p{margin:0;font-size:13.5px}
@@ -274,12 +277,13 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 
   <section class="vault loc loc-vault step" data-step="4" id="vault" hidden>
     <h2>Три кассеты и приз</h2>
-    <p class="gsub">За каждое выполненное желание ты получаешь кассету. Собери три кассеты, и приз из сейфа твой. На тусовке включаем все три подряд, при всех.</p>
+    <p class="gsub">Каждый влог о выполненном желании и есть кассета. Принеси три кассеты на тусовку: смотрим их на большом экране, при всех. После третьей открываем сейф.</p>
     <div class="vgrid">
       <div class="safe"><img src="safe.jpg" alt="Старый сейф, перевязанный красной лентой" width="800" height="800"><div class="locks" id="locks"></div></div>
       <div class="keys" id="keys"></div>
     </div>
-        <p class="fine">Что лежит в сейфе, знает только Богдан. Вскрываем на новогодней тусовке, при всех.</p>
+        <div class="hint"><b>Подсказка</b><p>То, что лежит в сейфе, нельзя завернуть в бумагу и нельзя передарить. Зато это точно лучше любого подарка из вишлиста. И ты будешь там не один.</p></div>
+    <p class="fine">Без трёх кассет сейф не откроется. Он подождёт до следующего Нового года.</p>
   </section>
 </main>
 <button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
@@ -441,7 +445,7 @@ function drawThreads(){const L=$("#list"),sv=$("#threads"),r0=L.getBoundingClien
 
 
 /* сейф: ключи и комбо */
-const TAPES=[["Кассета №1","Первое выполненное желание."],["Кассета №2","Второе выполненное желание."],["Кассета №3","Третье выполненное желание. Приз твой."]];
+const TAPES=[["Кассета №1","Влог о первом выполненном желании."],["Кассета №2","Влог о втором желании."],["Кассета №3","Влог о третьем. После него сейф открывается."]];
 const tapeSvg=n=>`<svg viewBox="0 0 64 42"><rect x="1" y="1" width="62" height="40" rx="4" fill="#1b1d1a" stroke="#c9a24a" stroke-width="1.5"/>
   <rect x="7" y="6" width="50" height="14" rx="2" fill="#e9e2c8"/><text x="32" y="16.5" font-size="8" text-anchor="middle" fill="#8a1a14" font-family="Oswald">PLAY ME ${n}</text>
   <circle cx="20" cy="29" r="6" fill="#0b0b0b" stroke="#666"/><circle cx="44" cy="29" r="6" fill="#0b0b0b" stroke="#666"/><rect x="24" y="26" width="16" height="6" fill="#3a2a1a"/></svg>`;
