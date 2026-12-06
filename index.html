@@ -102,16 +102,16 @@ h2{font-family:var(--f-disp);font-weight:400;font-size:clamp(28px,6vw,46px);marg
 .lcd span{font-size:34px;letter-spacing:.08em}.lcd i{font-style:normal;font-size:12px;letter-spacing:.14em;color:#c33}
 .bomb.hot .lcd span{animation:blink .5s steps(1) infinite}
 .clue{min-height:3.2em;font-size:15px;color:#e9e2c8;text-align:left;background:rgba(0,0,0,.35);padding:8px 10px;border-left:3px solid var(--blood)}
-.wires{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:200px;gap:6px;padding:14px 0;overflow:hidden;background:
-  linear-gradient(#0b0d0b,#0b0d0b) top/100% 14px no-repeat,linear-gradient(#0b0d0b,#0b0d0b) bottom/100% 14px no-repeat}
-.wire{background:none;border:0;padding:0;cursor:pointer;position:relative;height:200px;min-height:0;overflow:visible}
-.wire::before,.wire::after{content:"";position:absolute;left:50%;width:16px;height:10px;transform:translateX(-50%);background:linear-gradient(#b9b9b0,#6d6d66);border-radius:2px}
-.wire::before{top:-12px}.wire::after{bottom:-12px}
-.wire svg{width:100%;height:200px;display:block;overflow:visible}
-.wire path{fill:none;stroke-width:7;stroke-linecap:round;transition:transform .35s ease-in}
-.wire:hover path{stroke-width:9}
+.wires{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr;gap:1%;padding:4% 24% 5%;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#111 url("bomb-tray.jpg") center/cover no-repeat}
+.wire{background:none;border:0;padding:0;cursor:pointer;position:relative;height:100%;min-height:0;overflow:visible}
+.wire svg{width:100%;height:100%;display:block;overflow:visible}
+.wire path{fill:none;stroke-linecap:round}
+.wire .spark{opacity:0}.wire.cut .spark{animation:spark .5s ease-out}
+@keyframes spark{0%{opacity:1;transform:scale(.4);transform-origin:30px 120px}100%{opacity:0;transform:scale(1.6);transform-origin:30px 120px}}
+.wire g.w1,.wire g.w2{transition:transform .35s ease-in}
+.wire:hover{filter:brightness(1.25)}
 .wire:focus-visible{outline:2px solid var(--sick);outline-offset:2px}
-.wire.cut .w1{transform:translate(-4px,-6px) rotate(-4deg)}.wire.cut .w2{transform:translate(4px,8px) rotate(4deg)}
+.wire.cut .w1{transform:translate(-5px,-10px) rotate(-5deg)}.wire.cut .w2{transform:translate(5px,12px) rotate(5deg)}
 .gmsg{min-height:1.6em;max-width:560px;font-size:16px}.gmsg.bad{color:#ff3b3b}.gmsg.good{color:var(--sick)}
 .bomb.boom{animation:boom .9s ease-out}
 @keyframes boom{0%{box-shadow:0 0 0 0 #fff,0 0 0 200vmax rgba(255,240,220,.95)}25%{box-shadow:0 0 60px 30px #ff6a00,0 0 0 200vmax rgba(255,60,20,.55)}100%{box-shadow:inset 0 0 0 4px #0c0e0b,0 18px 40px rgba(0,0,0,.7)}}
@@ -208,9 +208,9 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 
 <script>
 const WISH = [
-  ["Свеча с запахом «асфальт после дождя»","Ручной работы. Пахнуть должна именно мокрым асфальтом в июле, не просто дождём.","Мыловарни Instagram, ярмарки, твоя совесть","до 6 000 ₸",78,"5"],
+  ["Бумажная открытка Казпочтой из другого города","Настоящая открытка, подписанная от руки, отправленная из любого другого города Казахстана на мой адрес. Должна дойти до Нового года. Не дошла — считается, что ты проиграл.","Отделение Казпочты в другом городе, марка, вера в чудо","до 2 000 ₸ + дорога",88,"5"],
   ["Магнит из Жезказгана","Куплен лично в Жезказгане. Нужен чек или фото на фоне вокзала.","Жезказган","до 2 000 ₸ + дорога",96,"day"],
-  ["Чек ровно на 6 666 ₸","Ровно 6 штучных товаров, все разные. Ничего на развес, никаких касс самообслуживания — только живой кассир. Без отмен и возвратов. Не сошлось до тенге — идёшь в другой магазин.","Любой супермаркет, калькулятор, терпение кассира и очереди за тобой","ровно 6 666 ₸",90,"5"],
+  ["Фото с пятью разными Дедами Морозами за один день","Пять разных Дедов Морозов, пять фото в обнимку. Все в один день, у каждого спросить, кем он работает в остальное время. Снегурочки не считаются.","Торговые центры, ёлочные базары, детские утренники, корпоративы","до 5 000 ₸ (кому-то придётся заплатить за фото)",92,"day"],
   ["Вода из трёх морей Казахстана","Каспий, Арал и Балхаш, в трёх подписанных пробирках с датой и координатами набора. Можно через друзей, но с фото-доказательством.","Три моря, три друга или три поездки","до 3 000 ₸ + логистика",98,"day"],
   ["Видеопоздравление от 10 незнакомцев","Десять разных людей на улице, каждый на камеру: «Богдан, с Новым годом!». Обязательно: дед, бабушка, курьер, охранник и человек в костюме. Смонтировать в один ролик.","Улицы города, коробка конфет, обаяние, 1 выходной","до 5 000 ₸ (на конфеты героям)",95,"day"],
   ["Кружка с моим портретом в стиле Ренессанса","Я в кружевном воротнике, держу донер с «Донера на Сатпаева». Стилистика 1500-х, донер узнаваемый.","Печать на кружках + нейросеть + смелость","до 7 000 ₸",70,"5"],
@@ -269,20 +269,31 @@ LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=t}); // текст виден и
 
 /* игра: перережь провод */
 const WC={red:["#d7262c","красный"],green:["#2fae4a","зелёный"],blue:["#3a7bff","синий"],yellow:["#f2c230","жёлтый"],white:["#e9e9e2","белый"]};
+const WARM=["red","yellow"],POS=["первым","вторым","третьим","четвёртым","пятым"];
 const CLUES=[
- o=>({t:"Режь провод цвета колпака Санты.",a:o.indexOf("red")}),
- o=>({t:"Режь провод цвета снега, который ты сейчас видишь.",a:o.indexOf("white")}),
- o=>o.indexOf("green")>0?{t:"Режь провод, который стоит сразу левее зелёного.",a:o.indexOf("green")-1}:null,
- o=>o[2]!=="red"?{t:"Красный не трогай. Режь тот, что ровно посередине.",a:2}:null,
- o=>o[4]!=="white"?{t:"Режь последний провод. Если бы он был белым, я бы сказал резать первый. Он не белый.",a:4}:{t:"Последний провод белый. Значит, режь первый.",a:0},
- o=>({t:"Считай справа. Режь второй.",a:3}),
- o=>{const g=o.indexOf("green");return g!==0&&g!==4?{t:"Режь провод цвета ёлки. Он не с краю, я проверил.",a:g}:{t:"Ёлочный провод с краю, его не трогай. Режь синий.",a:o.indexOf("blue")}},
- o=>o.indexOf("yellow")<4?{t:"Найди жёлтый. Режь соседа справа от него.",a:o.indexOf("yellow")+1}:null,
+ o=>{const r=o.indexOf("red"),bl=o.indexOf("blue");return {t:"Если красный левее синего — режь третий провод. Если правее — режь белый.",a:r<bl?2:o.indexOf("white")}},
+ o=>{const g=o.indexOf("green");return {t:"Найди зелёный. Стоит на чётном месте — режь первый провод. На нечётном — последний.",a:(g+1)%2===0?0:4}},
+ o=>{const w=o.indexOf("white"),r=o.indexOf("red");if(Math.abs(w-r)!==2)return null;return {t:"Белый и красный — цвета Санты. Режь провод ровно между ними.",a:(w+r)/2}},
+ o=>{const g=o.indexOf("green"),y=o.indexOf("yellow");const n=Math.abs(g-y)-1;return {t:"Сосчитай провода между зелёным и жёлтым. Режь провод, который стоит на месте «это число плюс один», считая слева.",a:n}},
+ o=>({t:"В слове «ёлка» столько букв, на каком месте стоит нужный провод. Считай справа.",a:4-3}),
+ o=>{const i=o.findIndex((c,k)=>k>0&&k<4&&WARM.includes(o[k-1])&&WARM.includes(o[k+1]));return i<0?null:{t:"Режь провод, у которого оба соседа тёплых цветов.",a:i}},
+ o=>{const c=o[2];return {t:"Посмотри на третий провод. Если он красный или белый — режь четвёртый. Иначе режь его.",a:(c==="red"||c==="white")?3:2}},
+ o=>{const y=o.indexOf("yellow");if(y===4)return null;const nb=o[y+1];return {t:"Найди жёлтый. Посмотри на его соседа справа. Если сосед синий — режь жёлтый. Если нет — режь соседа.",a:nb==="blue"?y:y+1}},
+ o=>{const k=o.indexOf("blue");return {t:"Синий провод — это шифр. Режь провод, который стоит на том же месте, считая справа, на каком синий стоит слева.",a:4-k}},
 ];
-const TIMES=[30,20,12];let gRound=0,gTime=0,gTick=null,gAns=-1,gBusy=true,gOrder=[];
+
+const TIMES=[45,35,25];let gRound=0,gTime=0,gTick=null,gAns=-1,gBusy=true,gOrder=[];
 function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function drawWires(){const box=$("#wires");box.innerHTML=gOrder.map((c,i)=>`<button class="wire" data-i="${i}" aria-label="${WC[c][1]} провод, ${i+1}-й слева">
-  <svg viewBox="0 0 40 220" preserveAspectRatio="none"><path class="w1" d="M20 0 C 4 50, 36 80, 20 110" stroke="${WC[c][0]}"/><path class="w2" d="M20 110 C 4 140, 36 170, 20 220" stroke="${WC[c][0]}"/></svg></button>`).join("");
+function cable(d,c,cls){return `<g class="${cls}"><path d="${d}" stroke="rgba(0,0,0,.55)" stroke-width="11" transform="translate(3,5)" filter="url(#blur)"/>
+  <path d="${d}" stroke="#111" stroke-width="10"/><path d="${d}" stroke="${c}" stroke-width="8"/>
+  <path d="${d}" stroke="rgba(255,255,255,.45)" stroke-width="2" transform="translate(-2,0)"/></g>`}
+function drawWires(){const box=$("#wires");box.innerHTML=`<svg width="0" height="0" style="position:absolute"><filter id="blur"><feGaussianBlur stdDeviation="2.5"/></filter></svg>`+gOrder.map((c,i)=>{
+  const sw=(i%2?1:-1)*(10+((i*13)%9));const top=`M30 8 C ${30+sw} 60, ${30-sw} 90, 30 120`,bot=`M30 120 C ${30+sw} 150, ${30-sw} 190, 30 232`;
+  return `<button class="wire" data-i="${i}" aria-label="${WC[c][1]} провод, ${i+1}-й слева"><svg viewBox="0 0 60 240" preserveAspectRatio="none">
+  ${cable(top,WC[c][0],"w1")}${cable(bot,WC[c][0],"w2")}
+  <rect x="21" y="0" width="18" height="12" rx="2" fill="url(#brass)"/><rect x="21" y="228" width="18" height="12" rx="2" fill="url(#brass)"/>
+  <g class="spark"><circle cx="30" cy="120" r="10" fill="#fff6c0"/><circle cx="30" cy="120" r="22" fill="none" stroke="#ffcf4a" stroke-width="2"/></g>
+  <defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7a5a1c"/><stop offset=".5" stop-color="#f1d27a"/><stop offset="1" stop-color="#6b4c14"/></linearGradient></defs></svg></button>`}).join("");
   box.querySelectorAll(".wire").forEach(b=>b.onclick=()=>cut(+b.dataset.i,b))}
 function newBomb(){gOrder=shuffleArr(Object.keys(WC));let c=null;while(!c){c=CLUES[Math.floor(Math.random()*CLUES.length)](gOrder)}gAns=c.a;drawWires();
   $("#gr").textContent=gRound+1;gTime=TIMES[gRound];showT();$("#clue").textContent="";typeClue(c.t);gBusy=false;clearInterval(gTick);gTick=setInterval(tickG,1000)}
