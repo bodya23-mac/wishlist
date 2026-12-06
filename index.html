@@ -73,7 +73,7 @@ h1 .big{display:block;color:var(--fg);text-shadow:0 0 22px rgba(159,179,106,.35)
 .garland svg{width:100%;height:100%;display:block}
 .garland .b{animation:lamp 2.4s infinite steps(1)}
 @keyframes lamp{0%,100%{opacity:1}30%{opacity:.25}31%{opacity:1}70%{opacity:.5}}
-#snow{position:fixed;inset:0;z-index:30;pointer-events:none}
+#snow{position:fixed;left:0;top:0;width:100%;height:calc(100% + 160px);z-index:30;pointer-events:none}
 
 /* --- локации: полосы во всю ширину со своим фоном --- */
 .loc{position:relative;margin-inline:calc(50% - 50vw);padding:72px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px));isolation:isolate}
@@ -281,6 +281,17 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 .sound{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:60;
   background:#000a;border:1px solid #2b322a;color:var(--dim);font-family:var(--f-lab);letter-spacing:.14em;font-size:11px;padding:8px 10px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (pointer:coarse),(max-width:760px){
+  .grain{display:none}
+  body::after{animation:none;display:none}
+  .tape,.steps,.bonus-banner{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .steps{background:rgba(6,8,6,.95)}
+  #garland circle{filter:none!important}
+  .puppet img,.puppet video{filter:none}
+  .reveal{animation-name:revealM!important}
+  .ev{box-shadow:0 8px 16px rgba(0,0,0,.55)!important}
+}
+@keyframes revealM{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 </style>
 
 <div class="grain" aria-hidden="true"></div>
@@ -430,10 +441,12 @@ function done(k){const b=document.getElementById("next"+k),w=document.getElement
 
 /* снег */
 (()=>{const c=$("#snow"),x=c.getContext("2d");if(!x||matchMedia("(prefers-reduced-motion:reduce)").matches)return;let w,h,f=[];
-  const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;f=Array.from({length:Math.round(w*h/14000)},()=>({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.9,s:.3+Math.random()*.9,d:Math.random()*6}))};
+  const MOB=matchMedia("(pointer:coarse)").matches;let lw=0,lh=0;
+  const rs=()=>{if(Math.abs(innerWidth-lw)<2&&Math.abs(innerHeight-lh)<160&&f.length)return;lw=innerWidth;lh=innerHeight;
+    w=c.width=innerWidth;h=c.height=innerHeight+160;f=Array.from({length:Math.round(w*h/(MOB?26000:14000))},()=>({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.9,s:.3+Math.random()*.9,d:Math.random()*6}))};
   rs();addEventListener("resize",rs);
-  (function t(){x.clearRect(0,0,w,h);x.fillStyle="rgba(235,240,225,.75)";for(const p of f){p.y+=p.s;p.x+=Math.sin((p.y+p.d*50)/60)*.35;if(p.y>h){p.y=-4;p.x=Math.random()*w}
-    x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(t)})();})();
+  let last=0;(function t(now){requestAnimationFrame(t);if(document.hidden||now-last<32)return;last=now;x.clearRect(0,0,w,h);x.fillStyle="rgba(235,240,225,.75)";for(const p of f){p.y+=p.s;p.x+=Math.sin((p.y+p.d*50)/60)*.35;if(p.y>h){p.y=-4;p.x=Math.random()*w}
+    x.fillRect(p.x,p.y,p.r*1.6,p.r*1.6)}})(0);})();
 
 /* отсчёт до 1 января 00:00 по Алматы (UTC+5) */
 (()=>{const T=Date.UTC(2027,0,1,-5,0,0);const el=$("#cd");const pad=n=>String(n).padStart(2,"0");
@@ -448,7 +461,7 @@ function startDrone(){const c=audio();if(!c||drone)return;const g=c.createGain()
   [55,58.3,110.6].forEach(f=>{const o=c.createOscillator();o.type="sawtooth";o.frequency.value=f;const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=260;o.connect(lp);lp.connect(g);o.start()});drone=g}
 function setSound(v){on=v;if(!v)userOff=true;$("#snd").textContent="ЗВУК: "+(v?"ВКЛ":"ВЫКЛ");$("#snd").setAttribute("aria-pressed",v);
   const m=$("#music");
-  if(v){audio();ac&&ac.resume&&ac.resume();m.volume=.55;m.play().catch(()=>{startDrone();if(drone)drone.gain.value=.05})}
+  if(v){audio();ac&&ac.resume&&ac.resume();m.volume=1;m.play().catch(()=>{startDrone();if(drone)drone.gain.value=.05})}
   else{m.pause();if(drone)drone.gain.value=0}}
 function blip(f,d=.08,t="square",v=.08){if(!on||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;
   g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
@@ -456,7 +469,7 @@ function bell(){[1318,1396,1975].forEach((f,i)=>setTimeout(()=>blip(f*(.97+Math.
 $("#snd").onclick=e=>{e.stopPropagation();setSound(!on);$("#toast").hidden=true};
 $("#toastOn").onclick=e=>{e.stopPropagation();setSound(true);bell();$("#toast").hidden=true};
 $("#toastX").onclick=e=>{e.stopPropagation();$("#toast").hidden=true};
-(()=>{const m=$("#music");m.volume=.55;
+(()=>{const m=$("#music");m.volume=1;
   m.play().then(()=>{on=true;$("#snd").textContent="ЗВУК: ВКЛ";$("#snd").setAttribute("aria-pressed",true);$("#toast").hidden=true}).catch(()=>{});
   const first=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("#snd"))return;if(!on&&!userOff)setSound(true);$("#toast").hidden=true;removeEventListener("pointerdown",first,true);removeEventListener("keydown",first,true)};
   addEventListener("pointerdown",first,true);addEventListener("keydown",first,true);})();
@@ -470,7 +483,7 @@ async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l
   el.textContent=LINES[i];await new Promise(r=>setTimeout(r,typeDelay*10))}}
 let typeDelay=38;
 function playVoice(){setTimeout(()=>done(1),45000);const v=$("#voice"),m=$("#music");typed=false;typeDelay=74;v.currentTime=0;$("#playTape").classList.add("on");$("#playTape").textContent="■ Кассета играет";
-  m.volume=.15;v.play().catch(()=>{});typeTape();v.onended=()=>{done(1);m.volume=.55;$("#playTape").classList.remove("on");$("#playTape").textContent="▶ Проиграть ещё раз";typeDelay=38}}
+  m.volume=.3;v.play().catch(()=>{});typeTape();v.onended=()=>{done(1);m.volume=1;$("#playTape").classList.remove("on");$("#playTape").textContent="▶ Проиграть ещё раз";typeDelay=38}}
 $("#enter").onclick=()=>{setSound(true);openStep(Math.max(1,STEP),true)};
 let CAPOK=false;try{CAPOK=localStorage.getItem("wl_cap")==="1"}catch(e){}if(CAPOK||STEP>0)$("#cap").hidden=true;
 $("#cRead").onclick=()=>{$("#c0").hidden=true;$("#c1").hidden=false;blip(880,.06,"sine",.05)};
