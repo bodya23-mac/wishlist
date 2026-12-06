@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta property="og:title" content="Вишлист Богдана"><meta property="og:description" content="Я хочу сыграть с тобой в игру."><meta property="og:image" content="https://bodya23-mac.github.io/wishlist/puppet.webp">
+<meta property="og:title" content="Вишлист Богдана"><meta property="og:description" content="Я хочу сыграть с тобой в игру. Вручение — в новогоднюю ночь."><meta property="og:image" content="https://bodya23-mac.github.io/wishlist/hero-poster.jpg">
 <title>Вишлист Богдана</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +52,21 @@ h1 .big{display:block;color:var(--fg);text-shadow:0 0 22px rgba(159,179,106,.35)
   box-shadow:0 0 0 3px #0008,0 0 24px rgba(179,18,27,.25)}
 .btn:hover{border-color:var(--blood);color:#fff}
 .btn:focus-visible,.jar:focus-visible{outline:2px solid var(--sick);outline-offset:4px}
+
+.puppet.scene{width:min(460px,88vw);aspect-ratio:1;margin-top:2vh;animation:none}
+.puppet.scene video{width:100%;height:100%;object-fit:cover;display:block;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 48%,#000 62%,transparent 100%)}
+.puppet.scene::before{display:none}
+.count{display:flex;flex-direction:column;align-items:center;gap:2px}
+.count b{font-family:var(--f-disp);font-weight:400;font-size:clamp(26px,5vw,40px);color:#e9e2c8;letter-spacing:.04em;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 12px rgba(255,210,120,.35),0 2px 0 #000}
+.count span{font-family:var(--f-lab);letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--dim)}
+/* гирлянда по верху экрана: часть лампочек мигает невпопад, пара перегорела */
+.garland{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:34px;z-index:45;pointer-events:none;overflow:hidden}
+.garland svg{width:100%;height:100%;display:block}
+.garland .b{animation:lamp 2.4s infinite steps(1)}
+@keyframes lamp{0%,100%{opacity:1}30%{opacity:.25}31%{opacity:1}70%{opacity:.5}}
+#snow{position:fixed;inset:0;z-index:30;pointer-events:none}
 
 /* --- кассета --- */
 .tape{border:1px solid #2b322a;background:rgba(6,8,6,.82);padding:22px 22px 18px;position:relative;
@@ -124,10 +139,13 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 </style>
 
 <div class="grain" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="garland" aria-hidden="true" id="garland"></div>
 <main>
   <section class="hero" id="hero">
-    <div class="puppet"><img src="puppet.webp" alt="Кукла в колпаке Санты" width="859" height="900"></div>
-    <div class="sub">Тайный Санта · бюджет до 10 000 ₸</div>
+    <div class="puppet scene"><video id="hv" src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Кукла в колпаке Санты под мигающей гирляндой"></video></div>
+    <div class="sub">Тайный Санта · новогодняя ночь · бюджет до 10 000 ₸</div>
+    <div class="count" id="count" aria-live="off"><b id="cd">--</b><span>до вручения на новогодней тусовке</span></div>
     <h1 id="title" aria-label="Добро пожаловать в вишлист Богдана"></h1>
     <button class="btn" id="enter">Войти, если не боишься</button>
   </section>
@@ -137,7 +155,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
     <div class="txt"><p id="l1"></p><p id="l2"></p><p id="l3"></p><p id="l4"></p></div>
     <div class="rules">
       <div class="rule"><b>Бюджет</b><span>до 10 000 ₸</span></div>
-      <div class="rule"><b>Срок</b><span>до вручения</span></div>
+      <div class="rule"><b>Вручение</b><span>в новогоднюю ночь, при всех</span></div>
       <div class="rule"><b>Подсказки</b><span>не будет</span></div>
       <div class="rule"><b>Возврат</b><span>невозможен</span></div>
     </div>
@@ -188,6 +206,26 @@ const $=s=>document.querySelector(s);
   const line=t=>t.split(" ").map(word).join(" ");
   h.innerHTML=line("ДОБРО ПОЖАЛОВАТЬ В")+`<span class="big">${line("ВИШЛИСТ БОГДАНА")}</span>`;})();
 
+/* гирлянда */
+(()=>{const W=Math.max(320,innerWidth),n=Math.max(8,Math.round(W/52)),cols=["#e2262c","#2fbf4a","#ffc23d","#3a8bff","#ff6ad5"];let d="M0 6",b="";
+  for(let i=0;i<=n;i++){const x=i*W/n,mx=x-W/n/2;if(i)d+=` Q${mx} 26 ${x} 6`;
+    if(i){const y=17,c=cols[i%cols.length],dead=(i*7)%11===3;b+=`<g class="b" style="animation-delay:${(i*0.37)%2.4}s"><rect x="${mx-2.5}" y="${y-5}" width="5" height="5" fill="#333"/>
+    <ellipse cx="${mx}" cy="${y+5}" rx="5" ry="8" fill="${dead?'#2a2a2a':c}" ${dead?'':`style="filter:drop-shadow(0 0 6px ${c})"`}/></g>`}}
+  $("#garland").innerHTML=`<svg viewBox="0 0 ${W} 34" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#1d1d1d" stroke-width="2"/>${b}</svg>`;})();
+
+/* снег */
+(()=>{const c=$("#snow"),x=c.getContext("2d");if(!x||matchMedia("(prefers-reduced-motion:reduce)").matches)return;let w,h,f=[];
+  const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;f=Array.from({length:Math.round(w*h/14000)},()=>({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.9,s:.3+Math.random()*.9,d:Math.random()*6}))};
+  rs();addEventListener("resize",rs);
+  (function t(){x.clearRect(0,0,w,h);x.fillStyle="rgba(235,240,225,.75)";for(const p of f){p.y+=p.s;p.x+=Math.sin((p.y+p.d*50)/60)*.35;if(p.y>h){p.y=-4;p.x=Math.random()*w}
+    x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(t)})();})();
+
+/* отсчёт до 1 января 00:00 по Алматы (UTC+5) */
+(()=>{const T=Date.UTC(2027,0,1,-5,0,0);const el=$("#cd");const pad=n=>String(n).padStart(2,"0");
+  const tk=()=>{let ms=T-Date.now();if(ms<=0){el.textContent="С НОВЫМ ГОДОМ. ИГРА НАЧАЛАСЬ";return}
+    const d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60,ss=Math.floor(ms/1e3)%60;
+    el.textContent=`${d} дн ${pad(hh)}:${pad(mm)}:${pad(ss)}`};tk();setInterval(tk,1000);})();
+
 /* звук: гул, тиканье, расстроенный колокольчик */
 let ac=null,drone=null,on=false;
 function audio(){if(ac)return ac;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ac=null}return ac}
@@ -201,7 +239,7 @@ function bell(){[1318,1396,1975].forEach((f,i)=>setTimeout(()=>blip(f*(.97+Math.
 $("#snd").onclick=()=>setSound(!on);
 
 /* кассета */
-const LINES=["Привет, Тайный Санта.","Я хочу сыграть с тобой в игру.","Ты вытянул Богдана. Твой бюджет — 10 000 тенге. Звучит просто. Это не так.",
+const LINES=["Привет, Тайный Санта.","Я хочу сыграть с тобой в игру.","Ты вытянул Богдана. Твой бюджет — 10 000 тенге. Вручать будешь в новогоднюю ночь, при всех. Звучит просто. Это не так.",
   "Каждый подарок в моём списке существует. Найти его — твоя проблема. Сначала найди ключ."];
 let typed=false;
 async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=""});for(let i=0;i<LINES.length;i++){const el=$("#l"+(i+1));
