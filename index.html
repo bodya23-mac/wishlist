@@ -237,6 +237,18 @@ body.shake main{animation:shake .5s}
 .steps[hidden]{display:none!important}
 .steps a{font-family:var(--f-lab);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .steps a.on{background:var(--blood);color:#fff}.steps a.lock{opacity:.35;pointer-events:none}
+.bonus-banner{align-self:center;max-width:640px;border:1px solid #c9a24a;background:rgba(14,10,4,.92);padding:12px 16px;box-shadow:0 0 30px rgba(201,162,74,.25)}
+.bonus-banner b{display:block;font-family:var(--f-lab);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:15px;color:#c9a24a}
+.bonus-banner span{font-size:13.5px}
+.take{align-self:stretch;margin-top:4px;font-family:var(--f-lab);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:12px;
+  padding:9px;border:2px dashed #8a1a14;background:transparent;color:#8a1a14;cursor:pointer}
+.take[aria-pressed="true"]{background:#8a1a14;color:#fff;border-style:solid}
+.takebar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:10px;align-items:center;
+  background:rgba(14,10,4,.95);border:1px solid #c9a24a;padding:8px 8px 8px 14px;box-shadow:0 10px 30px rgba(0,0,0,.7);width:min(560px,calc(100vw - 110px))}
+.takebar[hidden]{display:none!important}
+.takebar span{flex:1;font-family:var(--f-lab);letter-spacing:.08em;font-size:13px;color:#e9e2c8}
+.takebar button{font-family:var(--f-lab);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12px;background:#c9a24a;color:#111;border:0;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.takebar.done{border-color:#7fd16a}.takebar.done button{background:#7fd16a}
 .vlogrule{border:1px solid var(--blood);background:rgba(14,6,6,.9);padding:12px 16px;display:flex;flex-direction:column;gap:6px;max-width:640px;margin:4px auto 0}
 .vlogrule b{font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--blood);font-weight:600}
 .vlogrule p{margin:0;font-size:13.5px}
@@ -305,6 +317,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
   <section class="wl loc loc-board step" data-step="2" id="wl" hidden>
     <div class="wlhead">
       <h2>Доска улик. То есть вишлист</h2>
+      <div class="bonus-banner"><b>3 желания и больше = ответный подарок от Богдана</b><span>Отмечай, что берёшь, кнопкой «Беру» на записке. Что за подарок, смотри в самом низу.</span></div>
       <p class="fine">Всё укладывается в 10 000 ₸. Где это брать, решай сам. Ты же хотел сыграть.</p>
       <div class="vlogrule"><b>Обязательное условие</b>
         <p>Каждое желание, которое делается своими руками, сдаётся вместе с видеоблогом о том, как оно выполнялось, минимум на 5 минут.</p>
@@ -342,6 +355,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
     
   </section>
 </main>
+<div class="takebar" id="takebar" hidden><span id="takeTxt">Выбрано 0 из 3 для ответного подарка</span><button id="takeGo">Что за подарок ↓</button></div>
 <button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 <audio id="voice" src="voice.mp3" preload="auto"></audio>
@@ -528,7 +542,16 @@ $("#list").insertAdjacentHTML("beforeend",WISH.map((w,i)=>`<article class="ev" d
   <div class="where"><b>Где взять</b><p>${w[2]}</p></div>
     <div class="vlog">${w[5]==="day"?"Влог: весь день, с лицом":"Влог: от 5 минут"}</div>
   <div class="pain"><span>Уровень боли</span><i style="--p:${w[4]}%"></i><span>${w[4]}%</span></div>
+  <button class="take" data-i="${i}" aria-pressed="false">Беру это</button>
   ${w[4]>=90?'<div class="stamp">УДАЧИ</div>':''}</article>`).join(""));
+let TAKEN=[];try{TAKEN=JSON.parse(localStorage.getItem("wl_take")||"[]")}catch(e){}
+function takeUpd(){document.querySelectorAll(".take").forEach(b=>{const on=TAKEN.includes(+b.dataset.i);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Беру":"Беру это"});
+  const n=TAKEN.length,bar=$("#takebar");bar.classList.toggle("done",n>=3);
+  $("#takeTxt").textContent=n>=3?`Выбрано ${n}. Ответный подарок твой, если выполнишь`:`Выбрано ${n} из 3 для ответного подарка`;try{localStorage.setItem("wl_take",JSON.stringify(TAKEN))}catch(e){}}
+document.querySelectorAll(".take").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;TAKEN=TAKEN.includes(i)?TAKEN.filter(x=>x!==i):[...TAKEN,i];blip(TAKEN.includes(i)?880:440,.06,"sine",.05);takeUpd()});
+takeUpd();
+$("#takeGo").onclick=()=>openStep(3,true);
+new IntersectionObserver(e=>{$("#takebar").hidden=!e[0].isIntersecting},{threshold:0}).observe($("#list"));
 function drawThreads(){const L=$("#list"),sv=$("#threads"),r0=L.getBoundingClientRect();let out="";
   for(const c of COMBOS){const pts=c.ids.map(i=>{const p=L.querySelector(`.ev[data-i="${i}"] .pin`).getBoundingClientRect();return [p.left-r0.left+p.width/2,p.top-r0.top+p.height/2]});
     for(let k=0;k<pts.length-1;k++){const [x1,y1]=pts[k],[x2,y2]=pts[k+1],sag=Math.min(80,Math.hypot(x2-x1,y2-y1)*.18);
