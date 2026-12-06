@@ -286,7 +286,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 <div class="grain" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="garland" aria-hidden="true" id="garland"></div>
-<nav class="steps" id="stepsNav" aria-label="Разделы" hidden><a data-go="1">1 Кассета</a><a data-go="2">2 Вишлист</a><a data-go="3">3 Ответка</a><a data-go="4">Бонус</a></nav>
+<nav class="steps" id="stepsNav" aria-label="Разделы" hidden><a data-go="1">1 Кассета</a><a data-go="2">2 Игра</a><a data-go="3">3 Вишлист</a><a data-go="4">4 Ответка</a></nav>
 <main>
   <section class="hero" id="hero">
     <div class="puppet scene"><video id="hv" src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Кукла в колпаке Санты под мигающей гирляндой"></video></div>
@@ -310,17 +310,31 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
       </ol>
       <span class="sig">Подсказок не будет. Возврата тоже.</span>
     </div>
-    <div class="next"><button class="btn" id="next1" hidden>Я понял. Покажи вишлист</button><span class="wait" id="wait1">Проиграй кассету и дослушай до конца</span></div>
+    <div class="next"><button class="btn" id="next1" hidden>Я понял. Дальше</button><span class="wait" id="wait1">Проиграй кассету и дослушай до конца</span></div>
   </section>
 
 
-  <section class="wl loc loc-board step" data-step="2" id="wl" hidden>
+  <section class="game loc loc-boiler step" data-step="2" id="game" hidden>
+    <h2>Игра: перережь провод</h2>
+    <p class="gsub">Под ёлкой стоит подарок с часовым механизмом. Слушай кассету и режь правильный провод. Три подарка, время с каждым меньше.</p>
+    <div class="bomb" id="bomb">
+      <div class="lcd"><span id="gt">00:30</span><i>ПОДАРОК №<b id="gr">1</b>/3</i></div>
+      <div class="clue" id="clue">Нажми кнопку внизу, и кассета скажет, какой провод резать.</div>
+      <div class="wires" id="wires" role="group" aria-label="Провода"></div>
+    </div>
+    <div class="gmsg" id="gmsg" aria-live="polite"></div>
+    <button class="btn" id="gstart">Начать игру</button>
+    <div class="next"><button class="btn" id="nextG" hidden>Дальше: вишлист</button><span class="wait" id="waitG">Сначала попробуй обезвредить подарок</span></div>
+    
+  </section>
+
+  <section class="wl loc loc-board step" data-step="3" id="wl" hidden>
     <div class="wlhead">
       <h2>Доска улик. То есть вишлист</h2>
       <div class="bonus-banner"><b>3 желания и больше = ответный подарок от Богдана</b><span>Отмечай, что берёшь, кнопкой «Беру» на записке. Что за подарок, смотри в самом низу.</span></div>
       <p class="fine">Всё укладывается в 10 000 ₸. Где это брать, решай сам. Ты же хотел сыграть.</p>
       <div class="vlogrule"><b>Обязательное условие</b>
-        <p>Каждое желание, которое делается своими руками, сдаётся вместе с видеоблогом о том, как оно выполнялось, минимум на 5 минут.</p>
+        <p>Каждое желание, которое делается своими руками, сдаётся вместе с видеоблогом о том, как оно выполнялось, на 3-10 минут.</p>
         <p>Если на выполнение ушёл целый день, документируется весь день: подготовка, дорога, неудачи, с лицом и разговорами. Без видео подарок не засчитывается.</p></div>
     </div>
     <div class="list" id="list"><svg class="threads" id="threads" aria-hidden="true"></svg></div>
@@ -328,7 +342,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
     <div class="next"><button class="btn" id="next2">Дальше: ответный подарок</button></div>
   </section>
 
-  <section class="vault loc loc-vault step" data-step="3" id="vault" hidden>
+  <section class="vault loc loc-vault step" data-step="4" id="vault" hidden>
     <h2>Ответный подарок</h2>
     <div class="vgrid">
       <div class="safe"><img src="safe.jpg" alt="Ответный подарок, перевязанный красной лентой" width="800" height="800"></div>
@@ -339,21 +353,9 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
       </div>
     </div>
     <div class="hint"><b>Подсказка</b><p>То, что тебя ждёт, нельзя завернуть в бумагу и нельзя передарить. Зато это точно лучше любого подарка из вишлиста.</p></div>
-    <div class="next"><button class="btn" id="next3">Бонус: игра с бомбой</button><span class="wait">Необязательно. Вишлист и правила ты уже видел.</span></div>
-  </section>
-
-  <section class="game loc loc-boiler step" data-step="4" id="game" hidden>
-    <h2>Бонус: перережь провод</h2>
-    <p class="gsub">Это необязательно, просто для нервов. Под ёлкой стоит подарок с часовым механизмом. Слушай кассету и режь правильный провод. Три подарка, время с каждым меньше.</p>
-    <div class="bomb" id="bomb">
-      <div class="lcd"><span id="gt">00:30</span><i>ПОДАРОК №<b id="gr">1</b>/3</i></div>
-      <div class="clue" id="clue">Нажми кнопку внизу, и кассета скажет, какой провод резать.</div>
-      <div class="wires" id="wires" role="group" aria-label="Провода"></div>
-    </div>
-    <div class="gmsg" id="gmsg" aria-live="polite"></div>
-    <button class="btn" id="gstart">Начать игру</button>
     
   </section>
+
 </main>
 <div class="takebar" id="takebar" hidden><span id="takeTxt">Выбрано 0 из 3 для ответного подарка</span><button id="takeGo">Что за подарок ↓</button></div>
 <button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
@@ -407,9 +409,9 @@ const $=s=>document.querySelector(s);
   h.innerHTML=line("ДОБРО ПОЖАЛОВАТЬ В")+`<span class="big">${line("ВИШЛИСТ БОГДАНА")}</span>`;})();
 
 /* пошаговое чтение: следующий блок открывается, только когда закончен предыдущий */
-let STEP=0;try{STEP=+localStorage.getItem("wl_step2")||0}catch(e){}
+let STEP=0;try{STEP=+localStorage.getItem("wl_step3")||0}catch(e){}
 function openStep(n,scroll){for(let k=1;k<=n;k++){const sec=document.querySelector(`.step[data-step="${k}"]`);if(sec&&sec.hidden){sec.hidden=false;sec.classList.add("reveal")}}
-  if(n>STEP){STEP=n;try{localStorage.setItem("wl_step2",n)}catch(e){}}
+  if(n>STEP){STEP=n;try{localStorage.setItem("wl_step3",n)}catch(e){}}
   navUpd();
   if(scroll){const t=document.querySelector(`.step[data-step="${n}"]`);t&&setTimeout(()=>t.scrollIntoView({behavior:"smooth"}),80)}}
 function navUpd(){const nav=$("#stepsNav");if(STEP<1)return;nav.hidden=false;nav.querySelectorAll("a").forEach(a=>{a.classList.toggle("lock",+a.dataset.go>STEP)})}
@@ -481,7 +483,7 @@ $("#cRead").onclick=()=>{$("#c0").hidden=true;$("#c1").hidden=false;blip(880,.06
   const go=()=>{const v=$("#cTxt").value.trim().toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ");
     if(v==="я снимаю"){$("#cap").hidden=true;bell();try{localStorage.setItem("wl_cap","1")}catch(e){}window.scrollTo(0,0)}else{$("#cErr").textContent="Неверно. Пила видит, что ты не стараешься.";blip(70,.3,"sawtooth",.08)}};
   $("#cGo").onclick=go;$("#cTxt").addEventListener("keydown",e=>{if(e.key==="Enter")go()});})();
-$("#next1").onclick=()=>openStep(2,true);$("#next2").onclick=()=>openStep(3,true);$("#next3").onclick=()=>openStep(4,true);
+$("#next1").onclick=()=>openStep(2,true);$("#nextG").onclick=()=>openStep(3,true);$("#next2").onclick=()=>openStep(4,true);
 $("#playTape").onclick=e=>{e.stopPropagation();if(!on)setSound(true);const v=$("#voice");if(!v.paused){v.pause();v.onended()}else playVoice()};
 
 
@@ -494,7 +496,6 @@ const CLUES=[
  o=>{const g=o.indexOf("green");return {t:"Найди зелёный. Стоит на чётном месте, режь первый провод. На нечётном, режь последний.",a:(g+1)%2===0?0:4}},
  o=>{const w=o.indexOf("white"),r=o.indexOf("red");if(Math.abs(w-r)!==2)return null;return {t:"Белый и красный, цвета Санты. Режь провод ровно между ними.",a:(w+r)/2}},
  o=>{const g=o.indexOf("green"),y=o.indexOf("yellow");const n=Math.abs(g-y)-1;return {t:"Сосчитай провода между зелёным и жёлтым. Прибавь к нему единицу и режь провод на этом месте, считая слева.",a:n}},
- o=>({t:"В слове ёлка столько букв, на каком месте стоит нужный провод. Считай справа.",a:4-3}),
  o=>{const i=o.findIndex((c,k)=>k>0&&k<4&&WARM.includes(o[k-1])&&WARM.includes(o[k+1]));return i<0?null:{t:"Режь провод, у которого оба соседа тёплых цветов.",a:i}},
  o=>{const c=o[2];return {t:"Посмотри на третий провод. Если он красный или белый, режь четвёртый. Иначе режь его.",a:(c==="red"||c==="white")?3:2}},
  o=>{const y=o.indexOf("yellow");if(y===4)return null;const nb=o[y+1];return {t:"Найди жёлтый. Посмотри на его соседа справа. Если сосед синий, режь жёлтый. Если нет, режь соседа.",a:nb==="blue"?y:y+1}},
@@ -514,19 +515,20 @@ function drawWires(){const box=$("#wires");box.innerHTML=`<svg width="0" height=
   <g class="spark"><circle cx="30" cy="120" r="10" fill="#fff6c0"/><circle cx="30" cy="120" r="22" fill="none" stroke="#ffcf4a" stroke-width="2"/></g>
   <defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7a5a1c"/><stop offset=".5" stop-color="#f1d27a"/><stop offset="1" stop-color="#6b4c14"/></linearGradient></defs></svg></button>`}).join("");
   box.querySelectorAll(".wire").forEach(b=>b.onclick=()=>cut(+b.dataset.i,b))}
-function newBomb(){gOrder=shuffleArr(Object.keys(WC));let c=null;while(!c){c=CLUES[Math.floor(Math.random()*CLUES.length)](gOrder)}gAns=c.a;drawWires();
+let usedClues=[];
+function newBomb(){gOrder=shuffleArr(Object.keys(WC));let c=null,k=0;while(!c){const j=Math.floor(Math.random()*CLUES.length);if(usedClues.includes(j)&&usedClues.length<CLUES.length-1)continue;c=CLUES[j](gOrder);if(c){usedClues.push(j);if(usedClues.length>4)usedClues.shift()}if(++k>200)break}gAns=c.a;drawWires();
   $("#gr").textContent=gRound+1;gTime=TIMES[gRound];showT();$("#clue").textContent="";typeClue(c.t);gBusy=false;clearInterval(gTick);gTick=setInterval(tickG,1000)}
 async function typeClue(t){const el=$("#clue");let acc="";for(const ch of t){acc+=ch;el.textContent="«"+acc+"»";await new Promise(r=>setTimeout(r,22))}}
 function showT(){$("#gt").textContent="00:"+String(Math.max(0,gTime)).padStart(2,"0");$("#bomb").classList.toggle("hot",gTime<=5)}
 function tickG(){gTime--;showT();blip(gTime<=5?1200:880,.04,"square",.05);if(gTime<=0)boom("Время вышло. Подарок рванул у тебя в руках.")}
 function cut(i,el){if(gBusy)return;gBusy=true;el.classList.add("cut");blip(2200,.05,"square",.08);
   if(i===gAns){clearInterval(gTick);bell();$("#gmsg").className="gmsg good";
-    if(gRound>=2){$("#gmsg").textContent="Ты обезвредил все три подарка. Поздравляю, Санта. Теперь иди выполнять желания.";$("#gstart").hidden=false;$("#gstart").textContent="Ещё раз";$("#bomb").classList.add("done");return}
+    if(gRound>=2){$("#gmsg").textContent="Ты обезвредил все три подарка. Поздравляю, Санта. Теперь иди выполнять желания.";$("#gstart").hidden=false;$("#gstart").textContent="Ещё раз";$("#bomb").classList.add("done");done("G");return}
     $("#gmsg").textContent="Щёлк. Таймер встал. Следующий подарок быстрее.";gRound++;setTimeout(newBomb,1400)}
   else boom("Не тот провод. БАХ. Санта, ты подорвался.")}
 function boom(m){clearInterval(gTick);gBusy=true;const b=$("#bomb");b.classList.add("boom");setTimeout(()=>b.classList.remove("boom"),900);
   blip(55,.9,"sawtooth",.22);blip(38,1.1,"square",.15);document.body.classList.add("shake");setTimeout(()=>document.body.classList.remove("shake"),600);
-  $("#gmsg").className="gmsg bad";$("#gmsg").textContent=m;$("#gstart").hidden=false;$("#gstart").textContent="Попробовать снова"}
+  $("#gmsg").className="gmsg bad";$("#gmsg").textContent=m;$("#gstart").hidden=false;$("#gstart").textContent="Попробовать снова";done("G")}
 $("#gstart").onclick=()=>{if(!on)setSound(true);$("#gstart").hidden=true;$("#gmsg").textContent="";$("#bomb").classList.remove("done");gRound=0;newBomb()};
 gOrder=Object.keys(WC);drawWires();
 
@@ -541,7 +543,7 @@ $("#list").insertAdjacentHTML("beforeend",WISH.map((w,i)=>`<article class="ev" d
   <div class="n"><span>Улика №${String(i+1).padStart(2,"0")}</span></div>
   <h3>${w[0]}</h3>${w[3]?`<div class="price">${w[3]}</div>`:""}<p>${w[1]}</p>
   <div class="where"><b>Где взять</b><p>${w[2]}</p></div>
-    <div class="vlog">${w[5]==="day"?"Влог: весь день, с лицом":"Влог: от 5 минут"}</div>
+    <div class="vlog">${w[5]==="day"?"Влог: весь день, с лицом":"Влог: 3-10 минут"}</div>
   <div class="pain"><span>Уровень боли</span><i style="--p:${w[4]}%"></i><span>${w[4]}%</span></div>
   <button class="take" data-i="${i}" aria-pressed="false">Беру это</button>
   ${w[4]>=90?'<div class="stamp">УДАЧИ</div>':''}</article>`).join(""));
@@ -551,7 +553,7 @@ function takeUpd(){document.querySelectorAll(".take").forEach(b=>{const on=TAKEN
   $("#takeTxt").textContent=n>=3?`Выбрано ${n}. Ответный подарок твой, если выполнишь`:`Выбрано ${n} из 3 для ответного подарка`;try{localStorage.setItem("wl_take",JSON.stringify(TAKEN))}catch(e){}}
 document.querySelectorAll(".take").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;TAKEN=TAKEN.includes(i)?TAKEN.filter(x=>x!==i):[...TAKEN,i];blip(TAKEN.includes(i)?880:440,.06,"sine",.05);takeUpd()});
 takeUpd();
-$("#takeGo").onclick=()=>openStep(3,true);
+$("#takeGo").onclick=()=>openStep(4,true);
 new IntersectionObserver(e=>{$("#takebar").hidden=!e[0].isIntersecting},{threshold:0}).observe($("#list"));
 function drawThreads(){const L=$("#list"),sv=$("#threads"),r0=L.getBoundingClientRect();let out="";
   for(const c of COMBOS){const pts=c.ids.map(i=>{const p=L.querySelector(`.ev[data-i="${i}"] .pin`).getBoundingClientRect();return [p.left-r0.left+p.width/2,p.top-r0.top+p.height/2]});
@@ -567,7 +569,7 @@ const tapeSvg=n=>`<svg viewBox="0 0 64 42"><rect x="1" y="1" width="62" height="
   <rect x="7" y="6" width="50" height="14" rx="2" fill="#e9e2c8"/><text x="32" y="16.5" font-size="8" text-anchor="middle" fill="#8a1a14" font-family="Oswald">PLAY ME ${n}</text>
   <circle cx="20" cy="29" r="6" fill="#0b0b0b" stroke="#666"/><circle cx="44" cy="29" r="6" fill="#0b0b0b" stroke="#666"/><rect x="24" y="26" width="16" height="6" fill="#3a2a1a"/></svg>`;
 if($("#keys"))$("#keys").innerHTML=TAPES.map((k,i)=>`<div class="key tape-slot">${tapeSvg(i+1)}<div><b>${k[0]}</b><span>${k[1]}</span></div></div>`).join("");
-if(STEP>0){openStep(STEP,false);done(1)}
+if(STEP>0){openStep(STEP,false);done(1);if(STEP>=3)done("G")}
 </script>
 
 </html>
