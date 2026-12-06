@@ -174,6 +174,7 @@ body.shake main{animation:shake .5s}
 .keys{display:flex;flex-direction:column;gap:12px}
 .key{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:rgba(6,8,6,.82);border:1px solid #2b322a;padding:12px 14px}
 .key svg{width:44px;height:44px}
+.key.tape-slot{grid-template-columns:72px 1fr}.key.tape-slot svg{width:72px;height:48px}
 .key b{display:block;font-family:var(--f-lab);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#e9e2c8}
 .key span{font-size:13.5px}
 .key em{display:block;font-style:normal;font-family:var(--f-lab);letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--blood);margin-top:4px}
@@ -267,19 +268,18 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
         <p>Если на выполнение ушёл целый день, документируется весь день: подготовка, дорога, неудачи, с лицом и разговорами. Без видео подарок не засчитывается.</p></div>
     </div>
     <div class="list" id="list"><svg class="threads" id="threads" aria-hidden="true"></svg></div>
-    <p class="fine" style="margin-top:28px">Подарок принимается только завёрнутым. Красные нитки на доске связывают желания в комбо.</p>
-    <div class="next"><button class="btn" id="next3">Дальше: сейф с наградой</button></div>
+    <p class="fine" style="margin-top:28px">Подарок принимается только завёрнутым. Три любых желания = три кассеты = приз.</p>
+    <div class="next"><button class="btn" id="next3">Дальше: кассеты и приз</button></div>
   </section>
 
   <section class="vault loc loc-vault step" data-step="4" id="vault" hidden>
-    <h2>Сейф с наградой</h2>
-    <p class="gsub">Одно выполненное желание и есть твой подарок. За каждое следующее ты получаешь ключ. В сейфе три замка: три ключа открывают его целиком. Собрал комбо целиком, получаешь ещё один ключ сверху.</p>
+    <h2>Три кассеты и приз</h2>
+    <p class="gsub">За каждое выполненное желание ты получаешь кассету. Собери три кассеты, и приз из сейфа твой. На тусовке включаем все три подряд, при всех.</p>
     <div class="vgrid">
       <div class="safe"><img src="safe.jpg" alt="Старый сейф, перевязанный красной лентой" width="800" height="800"><div class="locks" id="locks"></div></div>
       <div class="keys" id="keys"></div>
     </div>
-    <div class="combos" id="combos"></div>
-    <p class="fine">Что лежит в сейфе, знает только Богдан. Вскрываем на новогодней тусовке, при всех.</p>
+        <p class="fine">Что лежит в сейфе, знает только Богдан. Вскрываем на новогодней тусовке, при всех.</p>
   </section>
 </main>
 <button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
@@ -419,7 +419,7 @@ $("#gstart").onclick=()=>{if(!on)setSound(true);$("#gstart").hidden=true;$("#gms
 gOrder=Object.keys(WC);drawWires();
 
 /* улики на доске */
-const COMBOS=[
+const COMBOS=[];const _oldCombos=[
   {n:"Дорога",c:"#c81d25",ids:[0,6],t:"Жезказган и Барахолка. Всё, куда придётся ехать."},
   {n:"Улица",c:"#e0a92e",ids:[1,4,5],t:"Незнакомцы, уличный музыкант и Меломан. Всё, где придётся говорить с людьми."},
   {n:"Печать",c:"#e8e2cf",ids:[2,3],t:"Кружка и газета. Всё, что останется на бумаге и керамике."},
@@ -429,8 +429,7 @@ $("#list").insertAdjacentHTML("beforeend",WISH.map((w,i)=>`<article class="ev" d
   <div class="n"><span>Улика №${String(i+1).padStart(2,"0")}</span></div>
   <h3>${w[0]}</h3>${w[3]?`<div class="price">${w[3]}</div>`:""}<p>${w[1]}</p>
   <div class="where"><b>Где взять</b><p>${w[2]}</p></div>
-  <div class="tags">${comboOf(i).map(c=>`<span class="tag" style="--c:${c.c};${c.c==="#e8e2cf"?"color:#1b1a16":""}">Комбо: ${c.n}</span>`).join("")}</div>
-  <div class="vlog">${w[5]==="day"?"Влог: весь день, с лицом":"Влог: от 5 минут"}</div>
+    <div class="vlog">${w[5]==="day"?"Влог: весь день, с лицом":"Влог: от 5 минут"}</div>
   <div class="pain"><span>Уровень боли</span><i style="--p:${w[4]}%"></i><span>${w[4]}%</span></div>
   ${w[4]>=90?'<div class="stamp">УДАЧИ</div>':''}</article>`).join(""));
 function drawThreads(){const L=$("#list"),sv=$("#threads"),r0=L.getBoundingClientRect();let out="";
@@ -439,13 +438,14 @@ function drawThreads(){const L=$("#list"),sv=$("#threads"),r0=L.getBoundingClien
       out+=`<path d="M${x1} ${y1} Q ${(x1+x2)/2} ${(y1+y2)/2+sag} ${x2} ${y2}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="3" transform="translate(2,4)"/>
       <path d="M${x1} ${y1} Q ${(x1+x2)/2} ${(y1+y2)/2+sag} ${x2} ${y2}" fill="none" stroke="${c.c}" stroke-width="2.2"/>`}}
   sv.setAttribute("viewBox",`0 0 ${r0.width} ${r0.height}`);sv.innerHTML=out}
-addEventListener("resize",drawThreads);document.fonts&&document.fonts.ready.then(drawThreads);addEventListener("load",drawThreads);setTimeout(drawThreads,300);
+
 
 /* сейф: ключи и комбо */
-const KEYS=[["Ключ №1","Второе выполненное желание.","Открывает первый замок"],["Ключ №2","Третье выполненное желание.","Открывает второй замок"],["Ключ №3","Четвёртое выполненное желание.","Открывает сейф до конца. Главный приз"]];
-const keyhole=`<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1a1d19" stroke="#c9a24a" stroke-width="2"/><circle cx="22" cy="18" r="5" fill="#000"/><path d="M19 21 L25 21 L27 33 L17 33Z" fill="#000"/></svg>`;
-$("#keys").innerHTML=KEYS.map(k=>`<div class="key">${keyhole}<div><b>${k[0]}</b><span>${k[1]}</span><em>${k[2]}</em></div></div>`).join("");
-$("#combos").innerHTML=COMBOS.map(c=>`<div class="combo" style="--c:${c.c}"><b>Комбо ${c.n}</b><p>${c.t}</p></div>`).join("");
+const TAPES=[["Кассета №1","Первое выполненное желание."],["Кассета №2","Второе выполненное желание."],["Кассета №3","Третье выполненное желание. Приз твой."]];
+const tapeSvg=n=>`<svg viewBox="0 0 64 42"><rect x="1" y="1" width="62" height="40" rx="4" fill="#1b1d1a" stroke="#c9a24a" stroke-width="1.5"/>
+  <rect x="7" y="6" width="50" height="14" rx="2" fill="#e9e2c8"/><text x="32" y="16.5" font-size="8" text-anchor="middle" fill="#8a1a14" font-family="Oswald">PLAY ME ${n}</text>
+  <circle cx="20" cy="29" r="6" fill="#0b0b0b" stroke="#666"/><circle cx="44" cy="29" r="6" fill="#0b0b0b" stroke="#666"/><rect x="24" y="26" width="16" height="6" fill="#3a2a1a"/></svg>`;
+$("#keys").innerHTML=TAPES.map((k,i)=>`<div class="key tape-slot">${tapeSvg(i+1)}<div><b>${k[0]}</b><span>${k[1]}</span></div></div>`).join("");
 if(STEP>0){openStep(STEP,false);done(1);if(STEP>=3)done(2)}
 </script>
 
