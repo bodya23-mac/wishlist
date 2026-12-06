@@ -273,7 +273,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 
   <section class="vault loc loc-vault step" data-step="4" id="vault" hidden>
     <h2>Сейф с наградой</h2>
-    <p class="gsub">Санта, тебе тоже кое-что положено. Если выживешь. В сейфе три замка, и каждый открывается своим ключом.</p>
+    <p class="gsub">Одно выполненное желание и есть твой подарок. За каждое следующее ты получаешь ключ. В сейфе три замка: три ключа открывают его целиком. Собрал комбо целиком, получаешь ещё один ключ сверху.</p>
     <div class="vgrid">
       <div class="safe"><img src="safe.jpg" alt="Старый сейф, перевязанный красной лентой" width="800" height="800"><div class="locks" id="locks"></div></div>
       <div class="keys" id="keys"></div>
@@ -360,7 +360,7 @@ $("#toastX").onclick=e=>{e.stopPropagation();$("#toast").hidden=true};
 
 /* кассета */
 const LINES=["Привет, Тайный Санта. Я хочу сыграть с тобой в игру.","Ты вытянул Богдана. Твой бюджет... десять тысяч тенге. Вручать будешь в новогоднюю ночь. При всех.",
-  "Каждое желание в моём списке существует. Где его найти... твоя проблема.","Выполни три желания, и получишь награду. Собери комбо... и награда станет особенной. Игра начинается."];
+  "Каждое желание в моём списке существует. Где его найти... твоя проблема.","Одно желание и есть твой подарок. Но за каждое следующее ты получишь ключ. Три ключа откроют сейф. Игра начинается."];
 let typed=false;
 async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=""});for(let i=0;i<LINES.length;i++){const el=$("#l"+(i+1));
   let acc="";for(const ch of LINES[i]){acc+=ch;el.textContent=acc;el.insertAdjacentHTML("beforeend",'<span class="caret">&nbsp;</span>');if(ch!==" ")blip(90+Math.random()*40,.03,"square",.02);await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:typeDelay))}
@@ -442,7 +442,7 @@ function drawThreads(){const L=$("#list"),sv=$("#threads"),r0=L.getBoundingClien
 addEventListener("resize",drawThreads);document.fonts&&document.fonts.ready.then(drawThreads);addEventListener("load",drawThreads);setTimeout(drawThreads,300);
 
 /* сейф: ключи и комбо */
-const KEYS=[["Ключ №1","Выполни любые три желания.","Открывает первый замок"],["Ключ №2","Собери любое комбо целиком.","Открывает второй замок"],["Ключ №3","Выполни все желания со стены.","Открывает сейф до конца. Главный приз"]];
+const KEYS=[["Ключ №1","Второе выполненное желание.","Открывает первый замок"],["Ключ №2","Третье выполненное желание.","Открывает второй замок"],["Ключ №3","Четвёртое выполненное желание.","Открывает сейф до конца. Главный приз"]];
 const keyhole=`<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1a1d19" stroke="#c9a24a" stroke-width="2"/><circle cx="22" cy="18" r="5" fill="#000"/><path d="M19 21 L25 21 L27 33 L17 33Z" fill="#000"/></svg>`;
 $("#keys").innerHTML=KEYS.map(k=>`<div class="key">${keyhole}<div><b>${k[0]}</b><span>${k[1]}</span><em>${k[2]}</em></div></div>`).join("");
 $("#combos").innerHTML=COMBOS.map(c=>`<div class="combo" style="--c:${c.c}"><b>Комбо ${c.n}</b><p>${c.t}</p></div>`).join("");
