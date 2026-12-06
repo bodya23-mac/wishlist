@@ -88,6 +88,7 @@ h1 .big{display:block;color:var(--fg);text-shadow:0 0 22px rgba(159,179,106,.35)
 .wl.loc>*{max-width:1000px;margin-inline:auto}
 .play{font-family:var(--f-lab);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#fff;background:var(--blood);
   border:0;padding:8px 14px;cursor:pointer;margin-bottom:12px}
+.play.big{font-size:15px;padding:14px 22px;box-shadow:0 0 24px rgba(179,18,27,.45);animation:pulse 1.6s ease-in-out infinite}
 .play.on{background:#3b0b0b;animation:pulse 1.4s ease-in-out infinite}
 
 /* --- кассета --- */
@@ -224,14 +225,14 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 
   <section class="tape step" data-step="1" id="tape" aria-live="polite" hidden>
     <img class="rec" src="recorder.jpg" alt="Кассетный магнитофон с кассетой PLAY ME" width="900" height="672">
-    <div class="txt"><button class="play" id="playTape">▶ Воспроизвести кассету</button><p id="l1"></p><p id="l2"></p><p id="l3"></p><p id="l4"></p></div>
+    <div class="txt"><button class="play big" id="playTape">▶ Проиграть кассету</button><p id="l1"></p><p id="l2"></p><p id="l3"></p><p id="l4"></p></div>
     <div class="rules">
       <div class="rule"><b>Бюджет</b><span>до 10 000 ₸</span></div>
       <div class="rule"><b>Вручение</b><span>в новогоднюю ночь, при всех</span></div>
       <div class="rule"><b>Подсказки</b><span>не будет</span></div>
       <div class="rule"><b>Возврат</b><span>невозможен</span></div>
     </div>
-    <div class="next"><button class="btn" id="next1" hidden>Я понял. Дальше</button><span class="wait" id="wait1">Дослушай кассету до конца</span></div>
+    <div class="next"><button class="btn" id="next1" hidden>Я понял. Дальше</button><span class="wait" id="wait1">Проиграй кассету и дослушай до конца</span></div>
   </section>
 
   <section class="game loc loc-boiler step" data-step="2" id="game" hidden>
@@ -351,13 +352,13 @@ async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l
   let acc="";for(const ch of LINES[i]){acc+=ch;el.textContent=acc;el.insertAdjacentHTML("beforeend",'<span class="caret">&nbsp;</span>');if(ch!==" ")blip(90+Math.random()*40,.03,"square",.02);await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:typeDelay))}
   el.textContent=LINES[i];await new Promise(r=>setTimeout(r,typeDelay*10))}}
 let typeDelay=38;
-function playVoice(){const v=$("#voice"),m=$("#music");typed=false;typeDelay=58;v.currentTime=0;$("#playTape").classList.add("on");$("#playTape").textContent="■ Кассета играет";
-  m.volume=.15;v.play().catch(()=>{});typeTape();v.onended=()=>{done(1);m.volume=.55;$("#playTape").classList.remove("on");$("#playTape").textContent="▶ Воспроизвести кассету";typeDelay=38}}
-$("#enter").onclick=()=>{setSound(true);openStep(Math.max(1,STEP),true);setTimeout(playVoice,700);setTimeout(()=>done(1),45000)};
+function playVoice(){setTimeout(()=>done(1),45000);const v=$("#voice"),m=$("#music");typed=false;typeDelay=58;v.currentTime=0;$("#playTape").classList.add("on");$("#playTape").textContent="■ Кассета играет";
+  m.volume=.15;v.play().catch(()=>{});typeTape();v.onended=()=>{done(1);m.volume=.55;$("#playTape").classList.remove("on");$("#playTape").textContent="▶ Проиграть ещё раз";typeDelay=38}}
+$("#enter").onclick=()=>{setSound(true);openStep(Math.max(1,STEP),true)};
 $("#next1").onclick=()=>openStep(2,true);$("#next2").onclick=()=>openStep(3,true);$("#next3").onclick=()=>openStep(4,true);
 $("#playTape").onclick=e=>{e.stopPropagation();if(!on)setSound(true);const v=$("#voice");if(!v.paused){v.pause();v.onended()}else playVoice()};
 
-LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=t}); // текст виден и до анимации
+
 
 /* игра: перережь провод */
 const WC={red:["#d7262c","красный"],green:["#2fae4a","зелёный"],blue:["#3a7bff","синий"],yellow:["#f2c230","жёлтый"],white:["#e9e9e2","белый"]};
