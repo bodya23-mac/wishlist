@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta property="og:title" content="Вишлист Богдана"><meta property="og:description" content="Я хочу сыграть с тобой в игру. Вручение в новогоднюю ночь."><meta property="og:image" content="https://bodya23-mac.github.io/wishlist/hero-poster.jpg">
+<meta property="og:title" content="Вишлист Богдана"><meta property="og:description" content="С Новым годом, сладуся. Я хочу сыграть с тобой в игру."><meta property="og:image" content="https://bodya23-mac.github.io/wishlist/hero-poster.jpg">
 <title>Вишлист Богдана</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +57,12 @@ h1 .big{display:block;color:var(--fg);text-shadow:0 0 22px rgba(159,179,106,.35)
 .puppet.scene video{width:100%;height:100%;object-fit:cover;display:block;
   -webkit-mask-image:radial-gradient(closest-side at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 48%,#000 62%,transparent 100%)}
 .puppet.scene::before{display:none}
+.neon{font-family:var(--f-lab);font-weight:600;font-size:clamp(20px,4.6vw,34px);letter-spacing:.12em;color:#ffd6e6;
+  text-shadow:0 0 4px #fff,0 0 10px #ff3d7f,0 0 22px #ff3d7f,0 0 42px #ff1a5e;animation:neon 5s infinite steps(1)}
+.neon span{display:inline-block;white-space:nowrap}
+.neon i{font-style:normal;animation:dead 3.3s infinite steps(1)}
+@keyframes neon{0%,100%{opacity:1}12%{opacity:.4}13%{opacity:1}57%{opacity:.7}58%{opacity:1}}
+@keyframes dead{0%,100%{opacity:1;text-shadow:inherit}40%{opacity:.15;text-shadow:none}43%{opacity:1}70%{opacity:.2;text-shadow:none}72%{opacity:1}}
 .count{display:flex;flex-direction:column;align-items:center;gap:2px}
 .count b{font-family:var(--f-disp);font-weight:400;font-size:clamp(26px,5vw,40px);color:#e9e2c8;letter-spacing:.04em;font-variant-numeric:tabular-nums;
   text-shadow:0 0 12px rgba(255,210,120,.35),0 2px 0 #000}
@@ -172,6 +178,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 <main>
   <section class="hero" id="hero">
     <div class="puppet scene"><video id="hv" src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Кукла в колпаке Санты под мигающей гирляндой"></video></div>
+    <div class="neon" aria-label="С Новым годом, сладуся"><span>С НОВЫМ ГОДОМ,</span> <span>СЛАД<i>У</i>СЯ</span></div>
     <div class="sub">Тайный Санта · новогодняя ночь · бюджет до 10 000 ₸</div>
     <div class="count" id="count" aria-live="off"><b id="cd">--</b><span>до вручения на новогодней тусовке</span></div>
     <h1 id="title" aria-label="Добро пожаловать в вишлист Богдана"></h1>
@@ -252,7 +259,7 @@ const $=s=>document.querySelector(s);
 
 /* отсчёт до 1 января 00:00 по Алматы (UTC+5) */
 (()=>{const T=Date.UTC(2027,0,1,-5,0,0);const el=$("#cd");const pad=n=>String(n).padStart(2,"0");
-  const tk=()=>{let ms=T-Date.now();if(ms<=0){el.textContent="С НОВЫМ ГОДОМ. ИГРА НАЧАЛАСЬ";return}
+  const tk=()=>{let ms=T-Date.now();if(ms<=0){el.textContent="С НОВЫМ ГОДОМ, СЛАДУСЯ. ИГРА НАЧАЛАСЬ";return}
     const d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60,ss=Math.floor(ms/1e3)%60;
     el.textContent=`${d} дн ${pad(hh)}:${pad(mm)}:${pad(ss)}`};tk();setInterval(tk,1000);})();
 
