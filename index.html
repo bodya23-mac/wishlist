@@ -331,14 +331,14 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
   <section class="vault loc loc-vault step" data-step="3" id="vault" hidden>
     <h2>Ответный подарок</h2>
     <div class="vgrid">
-      <div class="safe"><img src="safe.jpg" alt="Сейф с ответным подарком, перевязанный красной лентой" width="800" height="800"></div>
+      <div class="safe"><img src="safe.jpg" alt="Ответный подарок, перевязанный красной лентой" width="800" height="800"></div>
       <div class="gift-rules">
         <div class="gr"><b>1 желание</b><span>Это твой подарок Богдану. Обязательно.</span></div>
-        <div class="gr hot"><b>3 желания и больше</b><span>Богдан дарит тебе ответный подарок. Он лежит в сейфе, о котором говорила кукла.</span></div>
+        <div class="gr hot"><b>3 желания и больше</b><span>Богдан дарит тебе ответный подарок. Он уже ждёт тебя.</span></div>
         <div class="gr"><b>Как засчитать</b><span>На каждое желание снимаешь влог. Плюс видео твоей реакции на этот сайт. Всё смотрим на новогодней тусовке, при всех, и сразу вручаем.</span></div>
       </div>
     </div>
-    <div class="hint"><b>Подсказка</b><p>То, что лежит в сейфе, нельзя завернуть в бумагу и нельзя передарить. Зато это точно лучше любого подарка из вишлиста.</p></div>
+    <div class="hint"><b>Подсказка</b><p>То, что тебя ждёт, нельзя завернуть в бумагу и нельзя передарить. Зато это точно лучше любого подарка из вишлиста.</p></div>
     <div class="next"><button class="btn" id="next3">Бонус: игра с бомбой</button><span class="wait">Необязательно. Вишлист и правила ты уже видел.</span></div>
   </section>
 
@@ -460,7 +460,7 @@ $("#toastX").onclick=e=>{e.stopPropagation();$("#toast").hidden=true};
 
 /* кассета */
 const LINES=["Привет, Тайный Санта. Я хочу сыграть с тобой в игру.","Ты вытянул Богдана. Твой бюджет... десять тысяч тенге. Вручать будешь в новогоднюю ночь. При всех.",
-  "Каждое желание в моём списке существует. Где его найти... твоя проблема. Выполни одно, и это будет твой подарок.","Но если хочешь большего... выполни три. Каждый влог станет кассетой. Три кассеты откроют сейф. И помни... я вижу, что ты снимаешь. Игра начинается."];
+  "Каждое желание в моём списке существует. Где его найти... твоя проблема. Выполни одно, и это будет твой подарок.","Выполнишь три... и получишь ответный подарок. На каждое желание сними влог. И помни... я вижу, что ты снимаешь. Игра начинается."];
 let typed=false;
 async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=""});for(let i=0;i<LINES.length;i++){const el=$("#l"+(i+1));
   let acc="";for(const ch of LINES[i]){acc+=ch;el.textContent=acc;el.insertAdjacentHTML("beforeend",'<span class="caret">&nbsp;</span>');if(ch!==" ")blip(90+Math.random()*40,.03,"square",.02);await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:typeDelay))}
