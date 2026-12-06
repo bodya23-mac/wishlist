@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Вишлист Богдана"><meta property="og:description" content="Я хочу сыграть с тобой в игру.">
+<title>Вишлист Богдана</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=PT+Mono&family=Oswald:wght@400;600&display=swap">
+<style>
+/* Концепт: заброшенная ванная из «Пилы» — грязная плитка, мигающая лампа, кассетный голос,
+   ловушка-игра, потом вишлист как улики в зип-пакетах. Одна тёмная тема, осознанно. */
+:root{
+  --bg:#0b0d0b; --tile:#151a16; --grout:#060806; --fg:#d8dccf; --dim:#7d8576;
+  --rust:#8a3b1c; --blood:#b3121b; --sick:#9fb36a; --tag:#e9e2c8; --ink:#1b1a16;
+  --f-disp:"Rubik Wet Paint","Impact",fantasy; --f-tape:"PT Mono","Courier New",monospace; --f-lab:"Oswald","Arial Narrow",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-tape);font-size:15px;line-height:1.55;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse at 50% 18%,rgba(159,179,106,.16),transparent 60%),
+    linear-gradient(var(--grout) 2px,transparent 2px) 0 0/48px 48px,
+    linear-gradient(90deg,var(--grout) 2px,transparent 2px) 0 0/48px 48px,
+    var(--tile)}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:#000;opacity:0;animation:flicker 7s infinite steps(1)}
+@keyframes flicker{0%,100%{opacity:0}61%{opacity:.55}62%{opacity:0}64%{opacity:.35}65%{opacity:0}88%{opacity:.7}88.6%{opacity:0}}
+.grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.08;
+  background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px);animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}50%{transform:translate(-3%,2%)}100%{transform:translate(2%,-3%)}}
+main{max-width:860px;margin:0 auto;padding-block:28px 64px;display:flex;flex-direction:column;gap:56px}
+
+/* --- вход --- */
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.puppet{position:relative;width:min(300px,72vw);aspect-ratio:1;max-width:100%;animation:breathe 6s ease-in-out infinite}
+.puppet img{width:100%;height:100%;display:block;object-fit:cover;
+  -webkit-mask-image:radial-gradient(circle at 50% 46%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 46%,#000 52%,transparent 71%)}
+@keyframes breathe{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.03) rotate(1deg)}}
+.glow{position:absolute;top:40.6%;width:3.2%;aspect-ratio:1;border-radius:50%;background:#ff2a2a;box-shadow:0 0 10px 4px rgba(255,30,30,.7);
+  opacity:0;animation:eyes 5s ease-in-out infinite}
+.glow.l{left:41%} .glow.r{left:57%}
+@keyframes eyes{0%,55%,100%{opacity:0}62%,80%{opacity:.85}}
+h1{font-family:var(--f-disp);font-weight:400;margin:0;line-height:.95;color:var(--blood);
+  font-size:clamp(34px,8.5vw,84px);text-wrap:balance;text-shadow:0 0 18px rgba(179,18,27,.45),0 2px 0 #3a0306}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 .ch{display:inline-block;animation:drip 4s ease-in-out infinite;animation-delay:calc(var(--i)*-0.37s)}
+@keyframes drip{0%,90%,100%{transform:translateY(0);opacity:1}93%{transform:translateY(-2px) skewX(-6deg);opacity:.6}96%{transform:translateY(1px);opacity:1}}
+h1 .big{display:block;color:var(--fg);text-shadow:0 0 22px rgba(159,179,106,.35);font-size:1.16em;margin-top:.12em}
+.sub{font-family:var(--f-lab);letter-spacing:.32em;text-transform:uppercase;color:var(--dim);font-size:12px}
+.btn{font-family:var(--f-lab);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:15px;color:var(--fg);
+  background:linear-gradient(#2a1210,#170807);border:1px solid var(--rust);padding:14px 26px;cursor:pointer;
+  box-shadow:0 0 0 3px #0008,0 0 24px rgba(179,18,27,.25)}
+.btn:hover{border-color:var(--blood);color:#fff}
+.btn:focus-visible,.jar:focus-visible{outline:2px solid var(--sick);outline-offset:4px}
+
+/* --- кассета --- */
+.tape{border:1px solid #2b322a;background:rgba(6,8,6,.78);padding:22px 22px 18px;position:relative}
+.tape::before{content:"▶ REC  КАССЕТА №1";position:absolute;top:-11px;left:16px;background:var(--bg);padding:0 8px;
+  font-family:var(--f-lab);font-size:12px;letter-spacing:.2em;color:var(--blood)}
+.tape p{margin:0 0 10px;min-height:1.5em}
+.tape p:last-child{margin:0}
+.caret{display:inline-block;width:.6em;background:var(--sick);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.rule{border-top:1px solid #2b322a;padding-top:8px}
+.rule b{display:block;font-family:var(--f-lab);letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--dim);font-weight:400}
+.rule span{font-size:18px;color:var(--fg)}
+
+/* --- игра --- */
+.game{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+h2{font-family:var(--f-disp);font-weight:400;font-size:clamp(28px,6vw,46px);margin:0;color:var(--fg)}
+.hud{display:flex;gap:22px;justify-content:center;font-family:var(--f-lab);letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.hud b{color:var(--blood);font-size:20px;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.table{position:relative;width:100%;max-width:560px;height:200px;margin:6px auto 0}
+.jar{position:absolute;bottom:20px;width:28%;height:150px;left:0;cursor:pointer;background:none;border:0;padding:0;transition:left .32s ease-in-out}
+.jar svg{width:100%;height:100%;transition:transform .35s}
+.jar.up svg{transform:translateY(-58px)}
+.key{position:absolute;bottom:22px;width:28%;height:40px;display:flex;justify-content:center;opacity:0;transition:left .32s ease-in-out}
+.key.show{opacity:1}
+.msg{min-height:3em;max-width:520px}
+.msg.bad{color:var(--blood)} .msg.good{color:var(--sick)}
+.locked{font-family:var(--f-lab);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-size:12px}
+
+/* --- улики --- */
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.ev{background:var(--tag);color:var(--ink);padding:16px 16px 14px;position:relative;transform:rotate(var(--r));
+  box-shadow:0 12px 28px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ev::before{content:"";position:absolute;inset:-6px;border:1px solid rgba(233,226,200,.18);pointer-events:none}
+.ev .n{font-family:var(--f-lab);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7a2a14;display:flex;justify-content:space-between}
+.ev h3{margin:0;font-family:var(--f-lab);font-weight:600;font-size:20px;line-height:1.15;text-wrap:balance}
+.ev p{margin:0;font-size:13px;line-height:1.45}
+.ev .where{border-top:1px dashed #9a937b;padding-top:7px}
+.ev .where b{font-family:var(--f-lab);font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:10px;color:#6b6553;display:block}
+.pain{display:flex;align-items:center;gap:8px;font-family:var(--f-lab);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b6553}
+.pain i{flex:1;height:7px;background:#d2caa9;position:relative}
+.pain i::after{content:"";position:absolute;inset:0;width:var(--p);background:var(--blood)}
+.price{font-family:var(--f-lab);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.stamp{position:absolute;right:10px;top:34px;transform:rotate(14deg);border:2px solid var(--blood);color:var(--blood);
+  font-family:var(--f-lab);font-weight:600;font-size:11px;letter-spacing:.18em;padding:2px 6px;opacity:.75}
+.wl[hidden]{display:none!important}
+.wlhead{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.fine{color:var(--dim);font-size:13px;text-align:center}
+.sound{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:60;
+  background:#000a;border:1px solid #2b322a;color:var(--dim);font-family:var(--f-lab);letter-spacing:.14em;font-size:11px;padding:8px 10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="grain" aria-hidden="true"></div>
+<main>
+  <section class="hero" id="hero">
+    <div class="puppet"><img src="puppet.jpg" alt="" width="380" height="380"><i class="glow l"></i><i class="glow r"></i></div>
+    <div class="sub">Тайный Санта · бюджет до 10 000 ₸</div>
+    <h1 id="title" aria-label="Добро пожаловать в вишлист Богдана"></h1>
+    <button class="btn" id="enter">Войти, если не боишься</button>
+  </section>
+
+  <section class="tape" id="tape" aria-live="polite">
+    <p id="l1"></p><p id="l2"></p><p id="l3"></p><p id="l4"></p>
+    <div class="rules">
+      <div class="rule"><b>Бюджет</b><span>до 10 000 ₸</span></div>
+      <div class="rule"><b>Срок</b><span>до вручения</span></div>
+      <div class="rule"><b>Подсказки</b><span>не будет</span></div>
+      <div class="rule"><b>Возврат</b><span>невозможен</span></div>
+    </div>
+  </section>
+
+  <section class="game" id="game">
+    <h2>Игра: найди ключ</h2>
+    <p class="msg" id="msg">Под одной из трёх банок лежит ключ от вишлиста. Следи за ним. Банки двигаются. Ты, Санта, тоже.</p>
+    <div class="hud"><span>Жизни <b id="lives">3</b></span><span>Раунд <b id="round">1</b>/3</span><span>Таймер <b id="timer">60</b></span></div>
+    <div class="table" id="table">
+      <div class="key" id="key"><svg viewBox="0 0 80 30" width="70"><circle cx="14" cy="15" r="11" fill="none" stroke="#c9a24a" stroke-width="5"/><rect x="24" y="12" width="50" height="6" fill="#c9a24a"/><rect x="58" y="18" width="5" height="9" fill="#c9a24a"/><rect x="68" y="18" width="5" height="7" fill="#c9a24a"/></svg></div>
+    </div>
+    <button class="btn" id="start">Начать игру</button>
+    <div class="locked" id="lockedNote">Вишлист заперт. Ключ в банке.</div>
+  </section>
+
+  <section class="wl" id="wl" hidden>
+    <div class="wlhead">
+      <h2>Улики. То есть вишлист</h2>
+      <p class="fine">Всё укладывается в 10 000 ₸. Где это брать, решай сам. Ты же хотел сыграть.</p>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="fine" style="margin-top:28px">Подарок принимается только завёрнутым. Если не нашёл ничего из списка, игра продолжается.</p>
+  </section>
+</main>
+<button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
+
+<script>
+const WISH = [
+  ["Свеча с запахом «асфальт после дождя»","Ручной работы. Пахнуть должна именно мокрым асфальтом в июле, не просто дождём.","Мыловарни Instagram, ярмарки, твоя совесть","до 6 000 ₸",78],
+  ["Пазл на 500 деталей, полностью чёрный","Без картинки. Без надежды. Собирать буду при тебе.","Специализированные магазины, Kaspi, Ozon (2–3 недели)","до 7 000 ₸",55],
+  ["Магнит из Жезказгана","Куплен лично в Жезказгане. Нужен чек или фото на фоне вокзала.","Жезказган","до 2 000 ₸ + дорога",96],
+  ["Один левый носок со скумбрией","Только левый. Правый у меня уже есть, но с селёдкой.","Магазины носков, принтеры на заказ","до 3 000 ₸",64],
+  ["Аудиокассета: час звуков стройки","Перфоратор, болгарка, мат прораба (можно запикать). Записать самому.","Барахолка + ближайшая стройка","до 4 000 ₸",88],
+  ["Варенье из сосновых шишек","Сварено кем-то из нашей компании. Рецепт от руки приложить.","Лес, кастрюля, терпение","до 5 000 ₸",82],
+  ["Кружка с моим портретом в стиле Ренессанса","Я в кружевном воротнике, держу шаурму. Стилистика 1500-х.","Печать на кружках + нейросеть + смелость","до 7 000 ₸",70],
+  ["Камень с биографией","Красивый камень и его жизнь на одном листе А4, от руки. Минимум один поворот сюжета.","Улица. Литературный талант","до 0 ₸ (времени — много)",91],
+  ["Сертификат о дереве в мою честь","Санта лично сажает дерево. Фото с лопатой обязательно.","Питомник, лопата, весна","до 8 000 ₸",86],
+  ["Деревянное яйцо цвета «бирюзовый, но грустный»","Покрашено вручную. Оттенок должен вызывать лёгкую тоску.","Магазин для творчества, акрил, внутренний мир","до 4 000 ₸",73],
+];
+const $=s=>document.querySelector(s);
+
+/* заголовок по буквам; слова не переносятся посередине */
+(()=>{const h=$("#title");let i=0;
+  const word=w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="--i:${i++}">${c}</span>`).join("")}</span>`;
+  const line=t=>t.split(" ").map(word).join(" ");
+  h.innerHTML=line("ДОБРО ПОЖАЛОВАТЬ В")+`<span class="big">${line("ВИШЛИСТ БОГДАНА")}</span>`;})();
+
+/* звук: гул, тиканье, расстроенный колокольчик */
+let ac=null,drone=null,on=false;
+function audio(){if(ac)return ac;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ac=null}return ac}
+function startDrone(){const c=audio();if(!c||drone)return;const g=c.createGain();g.gain.value=.05;g.connect(c.destination);
+  [55,58.3,110.6].forEach(f=>{const o=c.createOscillator();o.type="sawtooth";o.frequency.value=f;const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=260;o.connect(lp);lp.connect(g);o.start()});drone=g}
+function setSound(v){on=v;$("#snd").textContent="ЗВУК: "+(v?"ВКЛ":"ВЫКЛ");$("#snd").setAttribute("aria-pressed",v);
+  if(v){startDrone();ac&&ac.resume&&ac.resume();if(drone)drone.gain.value=.05}else if(drone)drone.gain.value=0}
+function blip(f,d=.08,t="square",v=.08){if(!on||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;
+  g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function bell(){[1318,1396,1975].forEach((f,i)=>setTimeout(()=>blip(f*(.97+Math.random()*.02),.6,"sine",.05),i*140))}
+$("#snd").onclick=()=>setSound(!on);
+
+/* кассета */
+const LINES=["Привет, Тайный Санта.","Я хочу сыграть с тобой в игру.","Ты вытянул Богдана. Твой бюджет — 10 000 тенге. Звучит просто. Это не так.",
+  "Каждый подарок в моём списке существует. Найти его — твоя проблема. Сначала найди ключ."];
+let typed=false;
+async function typeTape(){if(typed)return;typed=true;LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=""});for(let i=0;i<LINES.length;i++){const el=$("#l"+(i+1));
+  let acc="";for(const ch of LINES[i]){acc+=ch;el.textContent=acc;el.insertAdjacentHTML("beforeend",'<span class="caret">&nbsp;</span>');if(ch!==" ")blip(90+Math.random()*40,.03,"square",.02);await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:38))}
+  el.textContent=LINES[i];await new Promise(r=>setTimeout(r,350))}}
+$("#enter").onclick=()=>{setSound(true);bell();$("#tape").scrollIntoView({behavior:"smooth"});typeTape()};
+new IntersectionObserver(e=>{if(e[0].isIntersecting)typeTape()},{threshold:.4}).observe($("#tape"));
+LINES.forEach((t,i)=>{$("#l"+(i+1)).textContent=t}); // текст виден и до анимации
+
+/* игра: напёрстки с банками */
+const table=$("#table"),keyEl=$("#key");let jars=[],slot=[0,1,2],keyJar=0,lives=3,round=1,time=60,tick=null,busy=false;
+const POS=i=>`${i*36}%`;
+function jarSVG(){return`<svg viewBox="0 0 100 150"><rect x="18" y="8" width="64" height="14" rx="3" fill="#5b3a26"/><rect x="14" y="20" width="72" height="120" rx="12" fill="#3c4a3a" opacity=".92"/>
+<rect x="14" y="20" width="72" height="120" rx="12" fill="none" stroke="#7d8576" stroke-width="3"/><rect x="24" y="34" width="10" height="90" rx="5" fill="#ffffff" opacity=".08"/>
+<rect x="30" y="66" width="40" height="30" fill="#e9e2c8" transform="rotate(-6 50 80)"/><text x="50" y="86" font-size="11" text-anchor="middle" fill="#8a3b1c" font-family="Oswald" transform="rotate(-6 50 80)">НЕ ТА</text></svg>`}
+function build(){table.querySelectorAll(".jar").forEach(j=>j.remove());jars=[0,1,2].map(i=>{const b=document.createElement("button");b.className="jar";b.setAttribute("aria-label","Банка "+(i+1));
+  b.innerHTML=jarSVG();b.style.left=POS(i);b.onclick=()=>pick(i);table.appendChild(b);return b});slot=[0,1,2];place()}
+function place(){jars.forEach((j,i)=>j.style.left=POS(slot[i]));keyEl.style.left=POS(slot[keyJar])}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function shuffle(n,speed){busy=true;jars.forEach(j=>j.style.transitionDuration=speed+"ms");keyEl.style.transitionDuration=speed+"ms";
+  for(let k=0;k<n;k++){const a=Math.floor(Math.random()*3);let b=Math.floor(Math.random()*2);if(b>=a)b++;
+    const ia=slot.indexOf(a),ib=slot.indexOf(b);slot[ia]=b;slot[ib]=a;place();blip(140+k*9,.05,"triangle",.05);await wait(speed+40)}busy=false}
+async function startRound(){$("#start").hidden=true;keyJar=Math.floor(Math.random()*3);place();
+  jars.forEach(j=>j.classList.remove("up"));jars[keyJar].classList.add("up");keyEl.classList.add("show");
+  $("#msg").className="msg";$("#msg").textContent="Запомни, где ключ.";await wait(1300);
+  jars[keyJar].classList.remove("up");await wait(380);keyEl.classList.remove("show");
+  $("#msg").textContent="Банки двигаются...";await shuffle(6+round*4,Math.max(170,430-round*110));
+  $("#msg").textContent="Выбирай. Время идёт.";}
+async function pick(i){if(busy||$("#start").hidden===false||time<=0)return;busy=true;jars[i].classList.add("up");keyEl.classList.toggle("show",i===keyJar);
+  if(i===keyJar){blip(660,.15,"sine",.07);$("#msg").className="msg good";
+    if(round>=3){$("#msg").textContent="Ключ твой. Дверь открыта. Посмотрим, как ты выкрутишься.";return win()}
+    round++;$("#round").textContent=round;$("#msg").textContent="Повезло. Следующий раунд быстрее.";await wait(1100);keyEl.classList.remove("show");busy=false;startRound()}
+  else{blip(70,.4,"sawtooth",.1);lives--;$("#lives").textContent=lives;$("#msg").className="msg bad";jars[keyJar].classList.add("up");keyEl.classList.add("show");
+    if(lives<=0){$("#msg").textContent="Игра окончена. Но вишлист всё равно твой. От него не уйти.";return win()}
+    $("#msg").textContent="Не та банка. Минус жизнь.";await wait(1200);keyEl.classList.remove("show");busy=false;startRound()}}
+function startTimer(){clearInterval(tick);tick=setInterval(()=>{if(time<=0)return;time--;$("#timer").textContent=time;if(time<=10)blip(900,.03,"square",.04);
+  if(time<=0){clearInterval(tick);$("#msg").className="msg bad";$("#msg").textContent="Время вышло. Ловушка закрылась. Вишлист открылся сам — так даже хуже.";win()}},1000)}
+function win(){clearInterval(tick);busy=true;bell();$("#lockedNote").textContent="Вишлист открыт.";const wl=$("#wl");wl.hidden=false;setTimeout(()=>wl.scrollIntoView({behavior:"smooth"}),900)}
+$("#start").onclick=()=>{if(!on)setSound(true);lives=3;round=1;time=60;$("#lives").textContent=3;$("#round").textContent=1;$("#timer").textContent=60;build();startTimer();startRound()};
+build();
+
+/* улики */
+$("#list").innerHTML=WISH.map((w,i)=>`<article class="ev" style="--r:${(i%2?1:-1)*(0.6+((i*7)%5)*.25)}deg">
+  <div class="n"><span>Улика №${String(i+1).padStart(2,"0")}</span><span class="price">${w[3]}</span></div>
+  <h3>${w[0]}</h3><p>${w[1]}</p>
+  <div class="where"><b>Где взять</b><p>${w[2]}</p></div>
+  <div class="pain"><span>Уровень боли</span><i style="--p:${w[4]}%"></i><span>${w[4]}%</span></div>
+  ${w[4]>=90?'<div class="stamp">УДАЧИ</div>':''}</article>`).join("");
+</script>
+
+</html>
