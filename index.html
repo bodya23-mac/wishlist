@@ -205,6 +205,16 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 .toast .tx{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--dim);font-size:24px;cursor:pointer;line-height:1}
 .toast[hidden]{display:none!important}
 @keyframes tin{from{transform:translate(-50%,-20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.typing{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(44px + env(safe-area-inset-top,0px));z-index:65;
+  display:flex;gap:10px;align-items:center;background:#1f2c33;color:#e9edef;border-radius:12px;padding:9px 16px 9px 10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;animation:tin2 .35s ease-out}
+.typing[hidden]{display:none!important}
+.typing img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.typing b{display:block;font-size:14px;font-weight:600}
+.typing span{font-size:13px;color:#25d366}
+.typing i{font-style:normal;animation:dots 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dots{0%,60%,100%{opacity:.2}30%{opacity:1}}
+@keyframes tin2{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
 .sound{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:60;
   background:#000a;border:1px solid #2b322a;color:var(--dim);font-family:var(--f-lab);letter-spacing:.14em;font-size:11px;padding:8px 10px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -275,6 +285,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
 <button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 <audio id="voice" src="voice.mp3" preload="auto"></audio>
+<div class="typing" id="typing" aria-hidden="true" hidden><img src="ava.jpg" alt="" width="40" height="40"><div><b>Богдан</b><span>печатает<i>.</i><i>.</i><i>.</i></span></div></div>
 <div class="toast" id="toast" role="dialog" aria-label="Включить звук"><b>ПЛС ВКЛЮЧИ ЗВУК ДЛЯ АТМОСФЕРЫ</b><button class="btn" id="toastOn">Включить звук</button><button class="tx" id="toastX" aria-label="Закрыть">×</button></div>
 
 <script>
@@ -303,6 +314,10 @@ function openStep(n,scroll){for(let k=1;k<=n;k++){const sec=document.querySelect
   if(n>=3)setTimeout(drawThreads,60);
   if(scroll){const t=document.querySelector(`.step[data-step="${n}"]`);t&&setTimeout(()=>t.scrollIntoView({behavior:"smooth"}),80)}}
 function done(k){const b=document.getElementById("next"+k),w=document.getElementById("wait"+k);if(b)b.hidden=false;if(w)w.hidden=true}
+
+/* «Богдан печатает…» — появляется и исчезает без сообщения */
+(()=>{const t=$("#typing");const show=()=>{if(!$("#toast").hidden||document.hidden)return;t.hidden=false;blip(1400,.05,"sine",.03);setTimeout(()=>{t.hidden=true},3500+Math.random()*2500)};
+  setTimeout(()=>{show();setInterval(show,75000+Math.random()*45000)},25000);})();
 
 /* гирлянда */
 (()=>{const W=Math.max(320,innerWidth),n=Math.max(8,Math.round(W/52)),cols=["#e2262c","#2fbf4a","#ffc23d","#3a8bff","#ff6ad5"];let d="M0 6",b="";
