@@ -205,6 +205,7 @@ h2{text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
   </section>
 </main>
 <button class="sound" id="snd" aria-pressed="false">ЗВУК: ВЫКЛ</button>
+<audio id="music" src="music.mp3" loop preload="none"></audio>
 
 <script>
 const WISH = [
@@ -251,7 +252,9 @@ function audio(){if(ac)return ac;try{ac=new (window.AudioContext||window.webkitA
 function startDrone(){const c=audio();if(!c||drone)return;const g=c.createGain();g.gain.value=.05;g.connect(c.destination);
   [55,58.3,110.6].forEach(f=>{const o=c.createOscillator();o.type="sawtooth";o.frequency.value=f;const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=260;o.connect(lp);lp.connect(g);o.start()});drone=g}
 function setSound(v){on=v;$("#snd").textContent="ЗВУК: "+(v?"ВКЛ":"ВЫКЛ");$("#snd").setAttribute("aria-pressed",v);
-  if(v){startDrone();ac&&ac.resume&&ac.resume();if(drone)drone.gain.value=.05}else if(drone)drone.gain.value=0}
+  const m=$("#music");
+  if(v){audio();ac&&ac.resume&&ac.resume();m.volume=.55;m.play().catch(()=>{startDrone();if(drone)drone.gain.value=.05})}
+  else{m.pause();if(drone)drone.gain.value=0}}
 function blip(f,d=.08,t="square",v=.08){if(!on||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;
   g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 function bell(){[1318,1396,1975].forEach((f,i)=>setTimeout(()=>blip(f*(.97+Math.random()*.02),.6,"sine",.05),i*140))}
